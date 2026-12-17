@@ -7,3 +7,11 @@
 - 排除若干共享云分类及域名。企业分类是社区维护的近似值，可能漏收或包含第三方服务，不能作为法律归属证明。没有按国家 IP 或整个 .cn 后缀放行。
 - 本地复现命令为 python3 generate.py /path/to/domain-list-community/data 。上游许可见 LICENSE.v2fly。
 - 自动构建检查代表性域名、规则数和变化幅度。调整范围超过 20% 时请人工检查并同步提交生成文件。
+
+## 覆盖范围
+
+除了企业列表，也收录选定的中国科研、交通、电网和公共服务。extra.txt 按行业维护，支持 # 注释和 full: 精确域名。例：full:www.edu.cn 只匹配教育网门户，不会放行全部教育机构。没有 GeoIP 兜底；未命中时由使用者的下一条 Surge 规则决定。为降低共享托管误判，排除 gitee.io。
+
+```ini
+DOMAIN-SET,https://raw.githubusercontent.com/deemoe404/surge-cn-companies/main/direct.txt,DIRECT
+```

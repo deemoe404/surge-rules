@@ -7,3 +7,5 @@ sf-express zto-express yundaex ctrip tongcheng airchina
 suning lianjia 58tongcheng miniso mihoyo
 chinamobile chinaunicom chinatelecom chinatower
 boc ccb cmb icbc pingan unionpay
+jlc espressif oschina wanfang apifox qihoo360 cctv dewu hikvision
+chinapost yto-express sto-express deppon jtexpress fcbox kuaidi100 hainanairlines

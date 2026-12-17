@@ -1,1 +1,26 @@
 abchina.com kimi.com moonshot.cn bigmodel.cn zhipuai.cn qianwen.com qianwenai.com tongyi.com minimaxi.com
+# 3D printing and electronics
+bambulab.cn bambulab.com makerworld.com makerworld.com.cn
+creality.com creality.cn crealitycloud.com anycubic.com anycubic.cn
+lcsc.com jlcpcb.com easyeda.com hqchip.com hqpcb.com rock-chips.com
+# Research and the CERNET portal (not all universities)
+cqvip.com cas.cn cas.ac.cn cernet.edu.cn full:www.edu.cn full:edu.cn
+# AI
+siliconflow.cn siliconflow.com modelscope.cn modelscope.ai stepfun.com stepfun.ai
+sensetime.com sensecore.cn sensenova.cn baichuan-ai.com
+# Developer tools
+gitcode.com gitcode.net juejin.cn dcloud.io dcloud.net.cn
+# Finance
+bankcomm.com bankcomm.cn citicbank.com mybank.cn webank.com webankcdn.net
+10jqka.com.cn antgroup.com
+# Vehicles
+byd.com bydauto.com.cn nio.cn nio.com niohome.com xiaopeng.com xpeng.com
+geely.com lixiang.com zeekrgroup.com zeekrlife.com leapmotor.cn
+gwm.com.cn changan.com.cn chery.cn chery.com.cn
+# Smart home
+tuya.com tuya.com.cn aqara.com aqara.cn dahuatech.com dahuasecurity.com
+# Consumer services
+ke.com goofish.com zhuanzhuan.com hellobike.com hello-inc.com 133.cn
+# Rail, airlines, utilities and specific public services
+12306.cn 95306.cn ceair.com csair.cn csair.com
+sgcc.com.cn esgcc.com.cn csg.cn nhsa.gov.cn 122.gov.cn chinatax.gov.cn
