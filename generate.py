@@ -11,6 +11,9 @@ source = data.resolve()
 roots = (base/'companies.txt').read_text().split()
 blocked = set('qcloud huaweicloud aliyun alibabacloud volcengine'.split())
 shared = set('gitee.io aliyuncs.com myqcloud.com volces.com huaweicloud.com cloudfront.net amazonaws.com github.io pages.dev azurewebsites.net workers.dev akamaized.net qcloud.com'.split())
+# Read complete product lists, even when a domain also occurs under a parent company.
+# Lark-global contains mainland Feishu hosts, so split Lark by hostname instead.
+overseas_lists = ['tiktok', 'bytedance-ai-!cn', 'webnovel', 'hoyoverse']
 seen, rules = set(), set()
 def matches(name, suffixes):
     return any(name == x or name.endswith('.'+x) for x in suffixes)
@@ -44,6 +47,16 @@ def visit(key):
             continue
         rules.add(('' if kind=='full' else '.')+host)
 
+for key in overseas_lists:
+    visit(key)
+excluded = rules.copy()
+rules.clear()
+seen.clear()
+for line in (base/'overseas.txt').read_text().splitlines():
+    for host in line.partition('#')[0].split():
+        if not re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+', host):
+            raise ValueError(host)
+        excluded.add('.'+host)
 for key in roots:
     visit(key)
 for line in (base/'extra.txt').read_text().splitlines():
@@ -52,12 +65,17 @@ for line in (base/'extra.txt').read_text().splitlines():
         if kind not in ('', 'full') or not re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+', host):
             raise ValueError(item)
         rules.add(('' if kind else '.') + host)
+suffixes = {r[1:] for r in excluded if r.startswith('.')}
+rules = {rule for rule in rules if rule not in excluded and not matches(rule.lstrip('.'), suffixes)}
 def hit(host):
     return host in rules or matches(host,{r[1:] for r in rules if r.startswith('.')})
-for host in 'www.qq.com wechat.com aliexpress.com tiktok.com www.dji.com www.bilibili.com www.sf-express.com www.cnki.net kimi.com www.baidu.com www.12306.cn gitee.com www.edu.cn www.ems.com.cn bambulab.com www.jlc.com www.byd.com www.wanfangdata.com.cn www.360.cn www.cctv.com'.split():
+for host in 'www.qq.com wechat.com douyin.com capcut.cn jianying.com feishu.cn larkoffice.com coze.cn trae.cn doubao.com bilibili.com iqiyi.com ctrip.com xiaohongshu.com mihoyo.com taobao.com dewu.com qidian.com www.dji.com www.bilibili.com www.sf-express.com www.cnki.net kimi.com www.baidu.com www.12306.cn gitee.com www.edu.cn www.ems.com.cn bambulab.com www.jlc.com www.byd.com www.wanfangdata.com.cn www.360.cn www.cctv.com'.split():
     if not hit(host):
         raise ValueError('missing '+host)
-for host in 'example.cn www.example.edu.cn www.example.gov.cn www.microsoft.com.cn www.microsoft.com apple.com www.apple.com icloud.com github.com google.cn google.com openai.com chatgpt.com store.steampowered.com abc.com labsafe.shiep.edu.cn'.split()+list(shared):
+for rule in excluded:
+    if hit(rule.lstrip('.')):
+        raise ValueError('overseas domain covered by a broader direct rule: '+rule)
+for host in 'www.tiktok.com www.capcut.com open.larksuite.com example.cn www.example.edu.cn www.example.gov.cn www.microsoft.com.cn www.microsoft.com apple.com www.apple.com icloud.com github.com google.cn google.com openai.com chatgpt.com store.steampowered.com abc.com labsafe.shiep.edu.cn'.split()+list(shared):
     if hit(host):
         raise ValueError('unexpected '+host)
 if not 1500 < len(rules) < 15000:

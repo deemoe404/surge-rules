@@ -3,7 +3,7 @@
 将 [V2Fly 社区](https://github.com/v2fly/domain-list-community) 中人工挑选的企业及产品列表转换为 Surge DOMAIN-SET。使用本仓库 main 分支的 direct.txt 原始文件地址作为订阅。每天北京时间 04:23 计划运行，也支持在 Actions 中手动运行。内容变化时才提交，校验失败时保留上次发布结果。
 
 - companies.txt 列出上游入口，extra.txt 补充域名。修改后会触发更新。
-- 递归展开 include，保留海外业务和广告等带属性条目。full 精确匹配，其余普通域名匹配自身和子域名。忽略正则、关键词和单标签顶级域名。
+- 递归展开 include，按产品排除海外业务，其他属性（如广告）不单独过滤。full 精确匹配，其余普通域名匹配自身和子域名。忽略正则、关键词和单标签顶级域名。
 - 排除若干共享云分类及域名。企业分类是社区维护的近似值，可能漏收或包含第三方服务，不能作为法律归属证明。没有按国家 IP 或整个 .cn 后缀放行。
 - 本地复现命令为 python3 generate.py /path/to/domain-list-community/data 。上游许可见 LICENSE.v2fly。
 - 自动构建检查代表性域名、规则数和变化幅度。调整范围超过 20% 时请人工检查并同步提交生成文件。
@@ -15,3 +15,9 @@
 ```ini
 DOMAIN-SET,https://raw.githubusercontent.com/deemoe404/surge-cn-companies/main/direct.txt,DIRECT
 ```
+
+## 海外独立产品
+
+以产品分流为准，不推断法律上的公司控制关系。自动扣除上游 tiktok、bytedance-ai-!cn、webnovel、hoyoverse 及其子列表，另在 overseas.txt 按域名后缀排除国际产品。清单作用于全部输入，未命中直连的请求由用户的后续规则处理。修改该文件会触发构建。如上级直连后缀重新覆盖排除项，构建会失败。
+
+保留抖音、剪映 capcut.cn、飞书 larkoffice.com 等国内服务。不能将所有 @!cn、海外品牌官网、共用 CDN 或含 lark 的域名一概删除。DOMAIN-SET 无法为直连父域单独例外放行，例如 wetv.qq.com 仍受 qq.com 覆盖。微信、携程等国内外版本共用的基础设施可能继续直连。

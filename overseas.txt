@@ -1,0 +1,16 @@
+# Overseas products: remove these suffixes from every input, including extra.txt.
+# Global ByteDance products and overseas infrastructure
+tiktok.com tiktokv.com tiktokcdn.com tiktokshop.com musical.ly
+byteintl.net byteglb.com byteoversea.com byteoversea.net ibytedtos.com ibyteimg.com ibytedapm.com bytedance.map.fastly.net
+capcut.com capcutcdn-us.com capcutcdn.com capcutapi.com capcut.net
+larksuite.com larksuite-pre.com larksuitecdn.com larksuiteimg.com larksuiteimg-boe.com larksuiteimg-pre.com
+larksuitepkg.com larksuite.com.ttdns1.com larksuite.com.ttdns2.com lark-passport-qa-sg.net
+coze.com trae.ai marscode.com dola.com ciciai.com cici.com lemon8-app.com lemon8.com
+# International video, social, games and reading
+bilibili.tv biliintl.com iq.com wetv.vip wetvinfo.com youku.tv youkuplay.com
+rednote.com rednote.com.my rednotecdn.com webnovel.com levelinfinite.com nikke-en.com
+hoyoverse.com hoyolab.com kwai.com snackvideo.com
+# Overseas marketplaces and travel
+ae-rus.net aedns.ru aeplatform.ru aestatic.net aliexpress.com aliexpress.ru aliexpress-media.com
+lazada.com temu.com poizon.com poizon.net poizon-support.com poizon-inner.com poizon-inner.net thepoizon.ru
+trip.com didi-food.com didiaustralia.blog didimobility.co.jp
