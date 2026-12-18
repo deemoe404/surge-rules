@@ -1,5 +1,5 @@
 # Modified Surge RULE-SET | AGPL-3.0-only | SukkaW/Surge, V2Fly (MIT) and local additions
-# Source: https://github.com/deemoe404/surge-cn-companies (LICENSE.sukka, LICENSE.v2fly)
+# Source: https://github.com/deemoe404/surge-rules (LICENSE.sukka, LICENSE.v2fly)
 DOMAIN-SUFFIX,1drv.com
 DOMAIN-SUFFIX,1drvusercontent.com
 DOMAIN-SUFFIX,apple-cloudkit.com

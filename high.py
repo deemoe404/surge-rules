@@ -77,7 +77,7 @@ out = base/'high-traffic.txt'
 if not 120 <= len(rules) <= 500 or (out.exists() and abs(len(rules)-len(list(lines(out)))) > len(list(lines(out)))*.2):
     raise ValueError('Review unexpected size change: '+str(len(rules)))
 out.write_text('# Modified Surge DOMAIN-SET | AGPL-3.0-only | SukkaW/Surge, V2Fly (MIT) and local additions\n'
-               '# Source: https://github.com/deemoe404/surge-cn-companies (LICENSE.sukka, LICENSE.v2fly)\n'
+               '# Source: https://github.com/deemoe404/surge-rules (LICENSE.sukka, LICENSE.v2fly)\n'
                + '\n'.join(sorted(rules))+'\n')
 # Preserve exact vs suffix matching. Do not import arbitrary upstream regexes.
 special = [
@@ -95,5 +95,14 @@ text = readme.read_text()
 text, count = re.subn(r'<!-- counts -->.*', f'<!-- counts -->中国服务 {len(cn)} 条，大流量 {len(entries)} 条。', text)
 if count != 1:
     raise ValueError('README count marker missing')
+marker = '<!-- generated-rules -->'
+if text.count(marker) != 1:
+    raise ValueError('README rules marker missing or duplicated')
+text = text.split(marker)[0] + marker + '\n'
+for title, filename in [('中国服务 · DOMAIN-SET', 'direct.txt'),
+                        ('大流量服务 · RULE-SET', 'high-traffic.list')]:
+    rows = list(lines(base/filename))
+    text += f'\n<details>\n<summary>{title}（{len(rows)} 条）</summary>\n\n'
+    text += '```text\n' + '\n'.join(rows) + '\n```\n\n</details>\n'
 readme.write_text(text)
 print(len(entries), 'high traffic entries')

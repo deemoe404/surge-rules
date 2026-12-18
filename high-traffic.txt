@@ -1,5 +1,5 @@
 # Modified Surge DOMAIN-SET | AGPL-3.0-only | SukkaW/Surge, V2Fly (MIT) and local additions
-# Source: https://github.com/deemoe404/surge-cn-companies (LICENSE.sukka, LICENSE.v2fly)
+# Source: https://github.com/deemoe404/surge-rules (LICENSE.sukka, LICENSE.v2fly)
 .1drv.com
 .1drvusercontent.com
 .apple-cloudkit.com
