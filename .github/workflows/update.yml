@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- direct.txt high-traffic.txt high-traffic.list README.md
+          git add -- direct.txt high-traffic.list README.md
           git diff --cached --quiet && exit 0
           git commit -m "Refresh domains from $(git -C "$RUNNER_TEMP/dlc" rev-parse --short HEAD)"
           git push origin HEAD:main

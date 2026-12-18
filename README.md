@@ -8,7 +8,6 @@
 | --- | --- | --- | --- |
 | [direct.txt](https://raw.githubusercontent.com/deemoe404/surge-rules/main/direct.txt) | DOMAIN-SET | 中国企业和选定的国内服务 | DIRECT |
 | [high-traffic.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic.list) | RULE-SET | 下载、更新、云盘和少量路径特例 | High Traffic |
-| [high-traffic.txt](high-traffic.txt) | DOMAIN-SET | 兼容旧版，仅含第二份中的域名 | 与新版二选一 |
 
 ## 接入与迁移
 
@@ -82,7 +81,7 @@ git diff --stat
 
 ## 完整规则清单
 
-以下逐条列出两份订阅的匹配条件，实际生效顺序取决于本地配置。兼容版是大流量规则的域名子集，不重复列出。
+以下逐条列出两份订阅的匹配条件，实际生效顺序取决于本地配置。
 
 <!-- generated-rules -->
 

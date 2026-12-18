@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Build the high-traffic RULE-SET and legacy DOMAIN-SET from local, pinned-path inputs."""
+"""Build the high-traffic RULE-SET from local, pinned-path inputs."""
 from pathlib import Path
 import re
 import sys
@@ -73,12 +73,6 @@ for host in ('swcdn.apple.com apps.apple.com www.icloud.com public.dm.files.1drv
              'download.epicgames.com download.xbox.com drivers.amd.com dl.appstreaming.autodesk.com').split():
     if not hit(host, rules):
         raise ValueError('Missing '+host)
-out = base/'high-traffic.txt'
-if not 120 <= len(rules) <= 500 or (out.exists() and abs(len(rules)-len(list(lines(out)))) > len(list(lines(out)))*.2):
-    raise ValueError('Review unexpected size change: '+str(len(rules)))
-out.write_text('# Modified Surge DOMAIN-SET | AGPL-3.0-only | SukkaW/Surge, V2Fly (MIT) and local additions\n'
-               '# Source: https://github.com/deemoe404/surge-rules (LICENSE.sukka, LICENSE.v2fly)\n'
-               + '\n'.join(sorted(rules))+'\n')
 # Preserve exact vs suffix matching. Do not import arbitrary upstream regexes.
 special = [
     'DOMAIN-WILDCARD,*-my.sharepoint.com',
@@ -87,9 +81,15 @@ special = [
 ]
 entries = [('DOMAIN-SUFFIX,' + r[1:] if r.startswith('.') else 'DOMAIN,' + r)
            for r in sorted(rules)] + special
-header = out.read_text().splitlines()[:2]
-header[0] = header[0].replace('DOMAIN-SET', 'RULE-SET')
-(base/'high-traffic.list').write_text('\n'.join(header + entries) + '\n')
+out = base/'high-traffic.list'
+previous = len(list(lines(out))) if out.exists() else len(entries)
+if not 120 <= len(entries) <= 500 or abs(len(entries) - previous) > previous * .2:
+    raise ValueError('Review unexpected size change: '+str(len(entries)))
+header = [
+    '# Modified Surge RULE-SET | AGPL-3.0-only | SukkaW/Surge, V2Fly (MIT) and local additions',
+    '# Source: https://github.com/deemoe404/surge-rules (LICENSE.sukka, LICENSE.v2fly)',
+]
+out.write_text('\n'.join(header + entries) + '\n')
 readme = base/'README.md'
 text = readme.read_text()
 text, count = re.subn(r'<!-- counts -->.*', f'<!-- counts -->中国服务 {len(cn)} 条，大流量 {len(entries)} 条。', text)
