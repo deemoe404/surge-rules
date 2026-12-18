@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Build the independent high-traffic DOMAIN-SET from local, pinned-path inputs."""
+"""Build the high-traffic RULE-SET and legacy DOMAIN-SET from local, pinned-path inputs."""
 from pathlib import Path
 import re
 import sys
@@ -79,10 +79,21 @@ if not 120 <= len(rules) <= 500 or (out.exists() and abs(len(rules)-len(list(lin
 out.write_text('# Modified Surge DOMAIN-SET | AGPL-3.0-only | SukkaW/Surge, V2Fly (MIT) and local additions\n'
                '# Source: https://github.com/deemoe404/surge-cn-companies (LICENSE.sukka, LICENSE.v2fly)\n'
                + '\n'.join(sorted(rules))+'\n')
+# Preserve exact vs suffix matching. Do not import arbitrary upstream regexes.
+special = [
+    'DOMAIN-WILDCARD,*-my.sharepoint.com',
+    r'URL-REGEX,^http://www\.microsoft\.com/pki/',
+    r'URL-REGEX,^http://www\.microsoft\.com/pkiops/',
+]
+entries = [('DOMAIN-SUFFIX,' + r[1:] if r.startswith('.') else 'DOMAIN,' + r)
+           for r in sorted(rules)] + special
+header = out.read_text().splitlines()[:2]
+header[0] = header[0].replace('DOMAIN-SET', 'RULE-SET')
+(base/'high-traffic.list').write_text('\n'.join(header + entries) + '\n')
 readme = base/'README.md'
 text = readme.read_text()
-text, count = re.subn(r'<!-- counts -->.*', f'<!-- counts -->中国服务 {len(cn)} 条，大流量 {len(rules)} 条。', text)
+text, count = re.subn(r'<!-- counts -->.*', f'<!-- counts -->中国服务 {len(cn)} 条，大流量 {len(entries)} 条。', text)
 if count != 1:
     raise ValueError('README count marker missing')
 readme.write_text(text)
-print(len(rules), 'high traffic entries')
+print(len(entries), 'high traffic entries')
