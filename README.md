@@ -2,7 +2,7 @@
 
 两份可以独立使用的 Surge 订阅。中国服务默认直连，大流量服务用 `High Traffic` 手动切换，其他请求沿用自己的默认策略。
 
-<!-- counts -->中国服务 3360 条，大流量 189 条。
+<!-- counts -->中国服务 3360 条，大流量 192 条。
 
 | 订阅原文 | Surge 类型 | 匹配范围 | 示例策略 |
 | --- | --- | --- | --- |
@@ -58,7 +58,10 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 
 [生成器](high.py) 合并 [Sukka Microsoft CDN](https://ruleset.skk.moe/List/non_ip/microsoft_cdn.conf)、[Sukka Game Download](https://ruleset.skk.moe/List/domainset/game-download.conf)、[V2Fly 游戏下载](https://github.com/v2fly/domain-list-community/blob/master/data/category-game-platforms-download) 与 [手动补充](high-extra.txt)。不引入通用大文件列表。手动条目以点开头表示后缀，否则精确匹配。去重时移除已由中国服务或上级后缀覆盖的冗余项。[排除表](high-exclude.txt) 保护指定域名及其子域。
 
-除 DOMAIN 和 DOMAIN-SUFFIX 外，生成器只添加三条特殊规则。DOMAIN-WILDCARD 匹配以 `-my.sharepoint.com` 结尾的企业或教育版个人站点。两条 URL-REGEX 仅匹配微软官网明文 HTTP 的 `/pki/` 和 `/pkiops/` 路径，不扩展至 HTTPS 或整个网站。
+除 DOMAIN 和 DOMAIN-SUFFIX 外，生成器只添加四条特殊规则。DOMAIN-WILDCARD 匹配以 `-my.sharepoint.com` 结尾的企业或教育版个人站点。两条 URL-REGEX 仅匹配微软官网明文 HTTP 的 `/pki/` 和 `/pkiops/` 路径，不扩展至 HTTPS 或整个网站。
+
+- OneDrive 文件传输额外匹配 `aa-rt.sharepoint.com` 和 `microsoftpersonalcontent.com` 及其子域。普通组织站点仍按其余规则处理。
+- 第三条 URL-REGEX 覆盖 Windows 更新的 IPv4 缓存请求。仅匹配明文 HTTP、默认端口或 80、路径前缀 `/filestreamingservice/files/` 且查询参数 `cacheHostOrigin` 完整等于 `tlu.dl.delivery.mp.microsoft.com` 的请求。此参数只用于分流，不能证明来源。纯 IP 连接或不可见的 HTTPS 路径无法据此匹配。
 
 ## 更新、验证与许可
 
@@ -3454,11 +3457,12 @@ ykimg.alicdn.com
 </details>
 
 <details>
-<summary>大流量服务 · RULE-SET（189 条）</summary>
+<summary>大流量服务 · RULE-SET（192 条）</summary>
 
 ```text
 DOMAIN-SUFFIX,1drv.com
 DOMAIN-SUFFIX,1drvusercontent.com
+DOMAIN-SUFFIX,aa-rt.sharepoint.com
 DOMAIN-SUFFIX,apple-cloudkit.com
 DOMAIN-SUFFIX,apple-livephotoskit.com
 DOMAIN-SUFFIX,apps.apple.com
@@ -3509,6 +3513,7 @@ DOMAIN-SUFFIX,lexuat.download.prss.microsoft.com
 DOMAIN-SUFFIX,livefilestore.com
 DOMAIN-SUFFIX,lv.queniujq.cn
 DOMAIN-SUFFIX,mbs.download.prss.microsoft.com
+DOMAIN-SUFFIX,microsoftpersonalcontent.com
 DOMAIN-SUFFIX,mpnbenefits.download.prss.microsoft.com
 DOMAIN-SUFFIX,mpnbenefitsrtl.download.prss.microsoft.com
 DOMAIN-SUFFIX,mpnbenefitsrtluat.download.prss.microsoft.com
@@ -3643,6 +3648,7 @@ DOMAIN,wkms-public.apple.com
 DOMAIN,xp.apple.com
 DOMAIN,xvcf1.xboxlive.com
 DOMAIN,xvcf2.xboxlive.com
+URL-REGEX,^http://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(?::80)?/filestreamingservice/files/[^?
 DOMAIN-WILDCARD,*-my.sharepoint.com
 URL-REGEX,^http://www\.microsoft\.com/pki/
 URL-REGEX,^http://www\.microsoft\.com/pkiops/

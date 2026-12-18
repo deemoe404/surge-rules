@@ -2,6 +2,7 @@
 # Source: https://github.com/deemoe404/surge-rules (LICENSE.sukka, LICENSE.v2fly)
 DOMAIN-SUFFIX,1drv.com
 DOMAIN-SUFFIX,1drvusercontent.com
+DOMAIN-SUFFIX,aa-rt.sharepoint.com
 DOMAIN-SUFFIX,apple-cloudkit.com
 DOMAIN-SUFFIX,apple-livephotoskit.com
 DOMAIN-SUFFIX,apps.apple.com
@@ -52,6 +53,7 @@ DOMAIN-SUFFIX,lexuat.download.prss.microsoft.com
 DOMAIN-SUFFIX,livefilestore.com
 DOMAIN-SUFFIX,lv.queniujq.cn
 DOMAIN-SUFFIX,mbs.download.prss.microsoft.com
+DOMAIN-SUFFIX,microsoftpersonalcontent.com
 DOMAIN-SUFFIX,mpnbenefits.download.prss.microsoft.com
 DOMAIN-SUFFIX,mpnbenefitsrtl.download.prss.microsoft.com
 DOMAIN-SUFFIX,mpnbenefitsrtluat.download.prss.microsoft.com
@@ -186,6 +188,7 @@ DOMAIN,wkms-public.apple.com
 DOMAIN,xp.apple.com
 DOMAIN,xvcf1.xboxlive.com
 DOMAIN,xvcf2.xboxlive.com
+URL-REGEX,^http://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(?::80)?/filestreamingservice/files/[^?#]+\?(?:[^&#]*&)*cacheHostOrigin=tlu\.dl\.delivery\.mp\.microsoft\.com(?:&|$)
 DOMAIN-WILDCARD,*-my.sharepoint.com
 URL-REGEX,^http://www\.microsoft\.com/pki/
 URL-REGEX,^http://www\.microsoft\.com/pkiops/

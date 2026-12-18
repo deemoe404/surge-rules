@@ -68,13 +68,26 @@ def redundant(rule):
 
 
 rules = {r for r in rules if not redundant(r)}
-for host in ('swcdn.apple.com apps.apple.com www.icloud.com public.dm.files.1drv.com '
+for host in ('transfer.gr.global.aa-rt.sharepoint.com files.microsoftpersonalcontent.com '
+             'swcdn.apple.com apps.apple.com www.icloud.com public.dm.files.1drv.com '
              'download.windowsupdate.com officecdn.microsoft.com cdn.steamcontent.com '
              'download.epicgames.com download.xbox.com drivers.amd.com dl.appstreaming.autodesk.com').split():
     if not hit(host, rules):
         raise ValueError('Missing '+host)
 # Preserve exact vs suffix matching. Do not import arbitrary upstream regexes.
+# Match the cache URL shape without pinning a rotating edge IP or logging signed URLs.
+cache = (r'^http://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(?::80)?/filestreamingservice/files/'
+         r'[^?#]+\?(?:[^&#]*&)*cacheHostOrigin=tlu\.dl\.delivery\.mp\.microsoft\.com(?:&|$)')
+sample = 'http://192.0.2.1/filestreamingservice/files/example?cacheHostOrigin=tlu.dl.delivery.mp.microsoft.com'
+for url in (sample, sample.replace('?', '?P1=test&') + '&P2=test'):
+    if not re.match(cache, url):
+        raise ValueError('Missing Windows cache match')
+for url in (sample+'.example', sample.replace('192.0.2.1', 'example.org'),
+            sample.replace('/files/', '/other/'), sample.replace('?cache', '?othercache')):
+    if re.match(cache, url):
+        raise ValueError('Windows cache match too broad')
 special = [
+    'URL-REGEX,' + cache,
     'DOMAIN-WILDCARD,*-my.sharepoint.com',
     r'URL-REGEX,^http://www\.microsoft\.com/pki/',
     r'URL-REGEX,^http://www\.microsoft\.com/pkiops/',

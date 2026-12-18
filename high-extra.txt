@@ -48,6 +48,8 @@ play.itunes.apple.com
 .icloud.apple.com
 .iwork.apple.com
 # OneDrive
+.aa-rt.sharepoint.com
+.microsoftpersonalcontent.com
 d.docs.live.net
 .1drv.com
 .1drvusercontent.com
