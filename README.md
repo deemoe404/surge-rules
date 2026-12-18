@@ -1,4 +1,4 @@
-# Surge 中国企业域名清单
+# Surge 中国企业与大流量服务域名清单
 
 将 [V2Fly 社区](https://github.com/v2fly/domain-list-community) 中人工挑选的企业及产品列表转换为 Surge DOMAIN-SET。使用本仓库 main 分支的 direct.txt 原始文件地址作为订阅。每天北京时间 04:23 计划运行，也支持在 Actions 中手动运行。内容变化时才提交，校验失败时保留上次发布结果。
 
@@ -21,3 +21,27 @@ DOMAIN-SET,https://raw.githubusercontent.com/deemoe404/surge-cn-companies/main/d
 以产品分流为准，不推断法律上的公司控制关系。自动扣除上游 tiktok、bytedance-ai-!cn、webnovel、hoyoverse 及其子列表，另在 overseas.txt 按域名后缀排除国际产品。清单作用于全部输入，未命中直连的请求由用户的后续规则处理。修改该文件会触发构建。如上级直连后缀重新覆盖排除项，构建会失败。
 
 保留抖音、剪映 capcut.cn、飞书 larkoffice.com 等国内服务。不能将所有 @!cn、海外品牌官网、共用 CDN 或含 lark 的域名一概删除。DOMAIN-SET 无法为直连父域单独例外放行，例如 wetv.qq.com 仍受 qq.com 覆盖。微信、携程等国内外版本共用的基础设施可能继续直连。
+
+## 大流量服务独立订阅
+
+<!-- counts -->中国服务 3360 条，大流量 186 条。
+
+第二份清单只包含域名。建议保留校园网、私网和本地设备规则，在其后按以下顺序配置。已有中国企业清单时只保留一份。切换 High Traffic 不影响中国企业规则。Surge 按域名匹配，不测量文件大小，同域的小请求也会一起切换。
+
+```ini
+[Proxy Group]
+High Traffic = select, DIRECT, United State
+
+[Rule]
+DOMAIN-SET,https://raw.githubusercontent.com/deemoe404/surge-cn-companies/main/direct.txt,DIRECT
+DOMAIN-WILDCARD,*-my.sharepoint.com,High Traffic
+DOMAIN-SET,https://raw.githubusercontent.com/deemoe404/surge-cn-companies/main/high-traffic.txt,High Traffic
+FINAL,United State,dns-failed
+```
+
+假设已有 United State 策略组。默认直连，下载慢时可手动切换。SharePoint 个人站点通配符与微软 PKI 路径规则需单独配置，不将整个网站加入域名集。
+
+- high-extra.txt 保留原有 Apple 系统更新、App Store、iTunes、iCloud、OneDrive 和 Steam 特例，补充 NVIDIA、AMD、Intel、JetBrains、Adobe、Autodesk 部分下载主机。Bambu Lab 由中国企业清单处理。OrcaSlicer 的 GitHub 下载继续走原代理。
+- high-exclude.txt 按域名及其子域排除。新增更宽的后缀覆盖受保护域名时生成失败。手动条目以点开头匹配后缀，否则精确匹配。按服务选取，不保证每个地区、运营商和 CDN 均能直连。
+- 每日从 [Sukka Microsoft CDN](https://ruleset.skk.moe/List/non_ip/microsoft_cdn.conf)、[Game Download](https://ruleset.skk.moe/List/domainset/game-download.conf) 和 [V2Fly 游戏下载](https://github.com/v2fly/domain-list-community/blob/master/data/category-game-platforms-download) 更新。跳过 URL 正则、去重并检查关键域名和规则数量。未引入通用大文件列表。上游获取或校验失败时不发布异常清单。
+- 本地生成时将前两份原文分别保存为临时目录下的 microsoft_cdn、game-download，执行 `python3 high.py /path/to/domain-list-community/data /path/to/临时目录`。先生成 direct.txt。修改版 high-traffic.txt 和 high.py 以 AGPL-3.0-only 提供，见 LICENSE.sukka。原始 [SukkaW/Surge](https://github.com/SukkaW/Surge) 与 V2Fly 的许可及来源应随分发保留。中国企业清单仍独立生成。

@@ -1,0 +1,84 @@
+# Apple 更新
+configuration.apple.com
+gdmf.apple.com
+gg.apple.com
+gs.apple.com
+ig.apple.com
+mesu.apple.com
+oscdn.apple.com
+osrecovery.apple.com
+skl.apple.com
+swcdn.apple.com
+swdist.apple.com
+swdownload.apple.com
+swscan.apple.com
+updates-http.cdn-apple.com
+updates.cdn-apple.com
+xp.apple.com
+gdmf-ados.apple.com
+gsra.apple.com
+wkms-public.apple.com
+fcs-keys-pub-prod.cdn-apple.com
+appldnld.apple.com
+swcatalog.apple.com
+# App Store
+.iosapps.itunes.apple.com
+.osxapps.itunes.apple.com
+.iosapps.itunes.g.aaplimg.com
+.osxapps.itunes.g.aaplimg.com
+.apps.mzstatic.com
+.apps.apple.com
+.appstore.com
+.mzstatic.com
+# iTunes
+itunes.apple.com
+buy.itunes.apple.com
+init.itunes.apple.com
+bag.itunes.apple.com
+search.itunes.apple.com
+se.itunes.apple.com
+play.itunes.apple.com
+# iCloud
+.icloud.com
+.icloud.com.cn
+.icloud-content.com
+.apple-cloudkit.com
+.apple-livephotoskit.com
+.apzones.com
+.icloud.apple.com
+.iwork.apple.com
+# OneDrive
+d.docs.live.net
+.1drv.com
+.1drvusercontent.com
+.livefilestore.com
+.storage.live.com
+.onedrive.live.com
+.onedrive.com
+.onedrive.net
+.onedriveusercontent.com
+# Steam
+.steamcontent.com
+.steampipe.akamaized.net
+.steampipe-kr.akamaized.net
+.steampipe-partner.akamaized.net
+.client-download.steampowered.com
+.client-update.steampowered.com
+.client-update.queniuqe.com
+.dl.steam.clngaa.com
+.st.dl.bscstorage.net
+.st.dl.eccdnx.com
+.st.dl.pinyuncloud.com
+.wmsjsteam.com
+.lv.queniujq.cn
+.xz.pphimalayanrt.com
+.steamcdn-a.akamaihd.net
+# 驱动
+cn.download.nvidia.com
+drivers.amd.com
+downloadmirror.intel.com
+# 软件分发
+download.jetbrains.com
+download-cdn.jetbrains.com
+trials.adobe.com
+dl.appstreaming.autodesk.com

@@ -1,0 +1,20 @@
+# 这些域名及其子域不能被大流量规则接管
+github.com
+githubusercontent.com
+docker.io
+docker.com
+huggingface.co
+youtube.com
+googlevideo.com
+login.microsoftonline.com
+login.live.com
+account.apple.com
+appleid.apple.com
+push.apple.com
+apple-relay.apple.com
+store.steampowered.com
+steamcommunity.com
+accounts.epicgames.com
+shiep.edu.cn
+ts.net
+openwrt.mac
