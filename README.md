@@ -2,7 +2,7 @@
 
 两份可以独立使用的 Surge 订阅。中国服务默认直连，大流量服务用 `High Traffic` 手动切换，其他请求沿用自己的默认策略。
 
-<!-- counts -->中国服务 3360 条，大流量 192 条。
+<!-- counts -->中国服务 3362 条，大流量 192 条。
 
 | 订阅原文 | Surge 类型 | 匹配范围 | 示例策略 |
 | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ git diff --stat
 <!-- generated-rules -->
 
 <details>
-<summary>中国服务 · DOMAIN-SET（3360 条）</summary>
+<summary>中国服务 · DOMAIN-SET（3362 条）</summary>
 
 ```text
 .00cdn.com
@@ -2258,6 +2258,8 @@ git diff --stat
 .mihoyogift.com
 .mihoyomall.com
 .mijia.tech
+.mimo.mi.com
+.mimo.xiaomi.com
 .mincdn.com
 .mindspore.cn
 .mingyuanfund.com

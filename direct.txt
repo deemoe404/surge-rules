@@ -2165,6 +2165,8 @@
 .mihoyogift.com
 .mihoyomall.com
 .mijia.tech
+.mimo.mi.com
+.mimo.xiaomi.com
 .mincdn.com
 .mindspore.cn
 .mingyuanfund.com
