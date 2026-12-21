@@ -103,9 +103,20 @@ header = [
     '# Source: https://github.com/deemoe404/surge-rules (LICENSE.sukka, LICENSE.v2fly)',
 ]
 out.write_text('\n'.join(header + entries) + '\n')
+proxy = list(lines(base/'high-traffic-proxy.list'))
+if not proxy or len(proxy) != len(set(proxy)):
+    raise ValueError('Empty or duplicate proxy rules')
+for row in proxy:
+    kind, host = row.split(',')
+    if row == 'DOMAIN-WILDCARD,*-docs.googleusercontent.com':
+        continue
+    if kind not in ('DOMAIN', 'DOMAIN-SUFFIX') or not re.fullmatch(r'(?:[a-z0-9-]+\.)+[a-z]{2,63}', host):
+        raise ValueError(row)
+    if hit(host, cn) or hit(host, rules):
+        raise ValueError('Shadowed proxy rule: ' + row)
 readme = base/'README.md'
 text = readme.read_text()
-text, count = re.subn(r'<!-- counts -->.*', f'<!-- counts -->中国服务 {len(cn)} 条，大流量 {len(entries)} 条。', text)
+text, count = re.subn(r'<!-- counts -->.*', f'<!-- counts -->中国服务 {len(cn)} 条，大流量直连 {len(entries)} 条，大流量代理 {len(proxy)} 条。', text)
 if count != 1:
     raise ValueError('README count marker missing')
 marker = '<!-- generated-rules -->'
@@ -113,7 +124,8 @@ if text.count(marker) != 1:
     raise ValueError('README rules marker missing or duplicated')
 text = text.split(marker)[0] + marker + '\n'
 for title, filename in [('中国服务 · DOMAIN-SET', 'direct.txt'),
-                        ('大流量服务 · RULE-SET', 'high-traffic.list')]:
+                        ('大流量服务 · RULE-SET', 'high-traffic.list'),
+                        ('大流量代理 · RULE-SET', 'high-traffic-proxy.list')]:
     rows = list(lines(base/filename))
     text += f'\n<details>\n<summary>{title}（{len(rows)} 条）</summary>\n\n'
     text += '```text\n' + '\n'.join(rows) + '\n```\n\n</details>\n'

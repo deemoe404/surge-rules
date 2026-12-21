@@ -1,0 +1,31 @@
+# Surge RULE-SET | Manually maintained transfer endpoints
+# GitHub Releases, Raw, LFS, attachments and archives
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN,codeload.github.com
+DOMAIN,github-cloud.s3.amazonaws.com
+DOMAIN,github-com.s3.amazonaws.com
+DOMAIN,github-production-release-asset-2e65be.s3.amazonaws.com
+DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com
+DOMAIN,github-production-repository-file-5c1aeb.s3.amazonaws.com
+# GHCR and Homebrew bottles
+DOMAIN,ghcr.io
+# Docker Hub
+DOMAIN,registry-1.docker.io
+DOMAIN,production.cloudflare.docker.com
+DOMAIN,production.cloudfront.docker.com
+DOMAIN,docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com
+# Hugging Face files
+DOMAIN,cdn-lfs.huggingface.co
+DOMAIN,cdn-lfs.hf.co
+DOMAIN,cdn-lfs-us-1.hf.co
+DOMAIN,cdn-lfs-eu-1.hf.co
+DOMAIN-SUFFIX,xethub.hf.co
+# Python and JavaScript packages
+DOMAIN,files.pythonhosted.org
+DOMAIN,registry.npmjs.org
+DOMAIN,registry.yarnpkg.com
+# YouTube and Google Drive
+DOMAIN-SUFFIX,googlevideo.com
+DOMAIN,drive.usercontent.google.com
+DOMAIN,drive.googleusercontent.com
+DOMAIN-WILDCARD,*-docs.googleusercontent.com

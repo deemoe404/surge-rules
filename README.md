@@ -1,22 +1,24 @@
 # Surge Rules
 
-两份可以独立使用的 Surge 订阅。中国服务默认直连，大流量服务用 `High Traffic` 手动切换，其他请求沿用自己的默认策略。
+三份可以独立使用的 Surge 订阅。中国服务默认直连，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，其他请求沿用自己的默认策略。
 
-<!-- counts -->中国服务 3362 条，大流量 192 条。
+<!-- counts -->中国服务 3362 条，大流量直连 192 条，大流量代理 24 条。
 
 | 订阅原文 | Surge 类型 | 匹配范围 | 示例策略 |
 | --- | --- | --- | --- |
 | [direct.txt](https://raw.githubusercontent.com/deemoe404/surge-rules/main/direct.txt) | DOMAIN-SET | 中国企业和选定的国内服务 | DIRECT |
 | [high-traffic.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic.list) | RULE-SET | 下载、更新、云盘和少量路径特例 | High Traffic |
+| [high-traffic-proxy.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic-proxy.list) | RULE-SET | 海外文件、镜像、软件包和影音传输 | High Traffic Proxy |
 
 ## 接入与迁移
 
 从 `deemoe404/surge-cn-companies` 迁移时，把订阅地址中的仓库名改为 `surge-rules`。旧版大流量用户请整行替换为下面的 RULE-SET，并删除重复的 SharePoint 通配符和两条微软 PKI 规则。原有 High Traffic 组只保留一个。
 
-下面是配置片段。合并到现有同名段落，保留已有节点和私网规则。示例假定已定义 `United State`，也可以将它替换为自己的代理策略名。
+下面是配置片段。合并到现有同名段落，保留已有节点和私网规则。示例假定已定义 `United State`，并已有 Mullvad、Bandwagon-US 和 FatCat。请按设备替换为可用节点或组名。
 
 ```ini
 [Proxy Group]
+High Traffic Proxy = select, Mullvad, Bandwagon-US, FatCat
 High Traffic = select, DIRECT, United State
 
 [Rule]
@@ -25,6 +27,7 @@ DOMAIN,localhost,DIRECT
 RULE-SET,LAN,DIRECT,no-resolve
 DOMAIN-SET,https://raw.githubusercontent.com/deemoe404/surge-rules/main/direct.txt,DIRECT
 RULE-SET,https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic.list,High Traffic
+RULE-SET,https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic-proxy.list,High Traffic Proxy
 FINAL,United State,dns-failed
 ```
 
@@ -36,7 +39,8 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 2. **本机与局域网**。`.local`、`localhost` 和内置 LAN 集合直连。`no-resolve` 避免为了判断 LAN 地址额外解析域名。
 3. **中国服务**。命中 `direct.txt` 就直连，优先于大流量组。不会按整个 `.cn` 后缀或 GeoIP 兜底。
 4. **大流量服务**。在 Surge 的 Policy 页面切换 `High Traffic`。默认 DIRECT，下载困难时可选 United State。选择影响全组，按域名或路径匹配，不判断文件大小。共用域名上的小请求也会一起切换。
-5. **其余请求**。示例中未匹配或 DNS 解析失败的请求交给 United State。两个订阅都不会自行创建代理节点。
+5. **大流量代理**。默认 Mullvad，需手动切换备用出口。Mullvad 不可用时不会自动回退。
+6. **其余请求**。示例中未匹配或 DNS 解析失败的请求交给 United State。三个订阅都不会自行创建代理节点。
 
 ## 中国服务的收录边界
 
@@ -63,6 +67,12 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 - OneDrive 文件传输额外匹配 `aa-rt.sharepoint.com` 和 `microsoftpersonalcontent.com` 及其子域。普通组织站点仍按其余规则处理。
 - 第三条 URL-REGEX 覆盖 Windows 更新的 IPv4 缓存请求。仅匹配明文 HTTP、默认端口或 80、路径前缀 `/filestreamingservice/files/` 且查询参数 `cacheHostOrigin` 完整等于 `tlu.dl.delivery.mp.microsoft.com` 的请求。此参数只用于分流，不能证明来源。纯 IP 连接或不可见的 HTTPS 路径无法据此匹配。
 
+## 大流量代理范围
+
+直接编辑 [high-traffic-proxy.list](high-traffic-proxy.list)。Actions 每日校验并刷新下方明细，域名由人工维护。覆盖 GitHub Raw、Release、LFS、附件及归档，GHCR（含 Homebrew 镜像包）、Docker Hub、Hugging Face 文件节点、PyPI、npm、Yarn、YouTube 视频流和 Google Drive 文件传输。
+
+按主机匹配，无法判断文件大小。共享域名上的头像、元数据和其他视频也可能命中。GitHub 主站、API、普通 Git 操作及未列出的下载地址沿用原分流。未覆盖整个 Google、AWS 或 Cloudflare 域名。
+
 ## 更新、验证与许可
 
 [GitHub Actions](https://github.com/deemoe404/surge-rules/actions/workflows/update.yml) 每天北京时间 04:23 计划构建，也可手动触发。输入文件变更会触发更新。检查关键域名、排除冲突和数量变化，超过 20% 时需人工复核。检查失败不会自动发布该次构建结果。客户端按自己的刷新周期拉取。
@@ -84,7 +94,7 @@ git diff --stat
 
 ## 完整规则清单
 
-以下逐条列出两份订阅的匹配条件，实际生效顺序取决于本地配置。
+以下逐条列出三份订阅的匹配条件，实际生效顺序取决于本地配置。
 
 <!-- generated-rules -->
 
@@ -3654,6 +3664,38 @@ URL-REGEX,^http://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(?::80)?/filestreamingservice/fi
 DOMAIN-WILDCARD,*-my.sharepoint.com
 URL-REGEX,^http://www\.microsoft\.com/pki/
 URL-REGEX,^http://www\.microsoft\.com/pkiops/
+```
+
+</details>
+
+<details>
+<summary>大流量代理 · RULE-SET（24 条）</summary>
+
+```text
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN,codeload.github.com
+DOMAIN,github-cloud.s3.amazonaws.com
+DOMAIN,github-com.s3.amazonaws.com
+DOMAIN,github-production-release-asset-2e65be.s3.amazonaws.com
+DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com
+DOMAIN,github-production-repository-file-5c1aeb.s3.amazonaws.com
+DOMAIN,ghcr.io
+DOMAIN,registry-1.docker.io
+DOMAIN,production.cloudflare.docker.com
+DOMAIN,production.cloudfront.docker.com
+DOMAIN,docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com
+DOMAIN,cdn-lfs.huggingface.co
+DOMAIN,cdn-lfs.hf.co
+DOMAIN,cdn-lfs-us-1.hf.co
+DOMAIN,cdn-lfs-eu-1.hf.co
+DOMAIN-SUFFIX,xethub.hf.co
+DOMAIN,files.pythonhosted.org
+DOMAIN,registry.npmjs.org
+DOMAIN,registry.yarnpkg.com
+DOMAIN-SUFFIX,googlevideo.com
+DOMAIN,drive.usercontent.google.com
+DOMAIN,drive.googleusercontent.com
+DOMAIN-WILDCARD,*-docs.googleusercontent.com
 ```
 
 </details>
