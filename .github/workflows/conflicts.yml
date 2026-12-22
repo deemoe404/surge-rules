@@ -1,0 +1,18 @@
+name: Check subscription conflicts
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+    branches: [main]
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  conflicts:
+    name: subscription-conflicts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 -m unittest test_conflicts
+      - run: python3 check_conflicts.py
