@@ -1,0 +1,64 @@
+# 复制到本地配置，只替换下方网址，保留单引号。请勿上传含订阅令牌的副本。
+mode: rule
+allow-lan: false
+profile:
+  store-selected: true
+
+proxy-providers:
+  Airport:
+    type: http
+    url: 'https://example.invalid/REPLACE_WITH_SUBSCRIPTION_URL'
+    interval: 86400
+    proxy: DIRECT
+
+proxy-groups:
+  - name: Default Proxy
+    type: select
+    use: [Airport]
+  - name: High Traffic
+    type: select
+    proxies: [DIRECT, Default Proxy]
+    use: [Airport]
+  - name: High Traffic Proxy
+    type: select
+    proxies: [Default Proxy]
+    use: [Airport]
+
+rule-providers:
+  cn-services:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/deemoe404/surge-rules/main/mihomo/direct.list
+    interval: 86400
+    proxy: Default Proxy
+  downloads:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/deemoe404/surge-rules/main/mihomo/high-traffic.list
+    interval: 86400
+    proxy: Default Proxy
+  transfers:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/deemoe404/surge-rules/main/mihomo/high-traffic-proxy.list
+    interval: 86400
+    proxy: Default Proxy
+
+rules:
+  - DOMAIN,localhost,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,::1/128,DIRECT,no-resolve
+  - IP-CIDR,fc00::/7,DIRECT,no-resolve
+  - IP-CIDR,fe80::/10,DIRECT,no-resolve
+  - RULE-SET,cn-services,DIRECT
+  - RULE-SET,downloads,High Traffic
+  - RULE-SET,transfers,High Traffic Proxy
+  - MATCH,Default Proxy

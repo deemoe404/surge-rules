@@ -10,6 +10,18 @@
 | [high-traffic.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic.list) | RULE-SET | 下载、更新、云盘和少量路径特例 | High Traffic |
 | [high-traffic-proxy.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic-proxy.list) | RULE-SET | 海外文件、镜像、软件包和影音传输 | High Traffic Proxy |
 
+## Windows · Clash Verge Rev
+
+1. 在「订阅」中新建本地配置（Local），把 [verge.yaml](mihomo/verge.yaml) 全文粘进去。只替换单引号里的 `https://example.invalid/REPLACE_WITH_SUBSCRIPTION_URL`，保留引号。请在本地副本填写，勿把真实订阅提交到 Git。
+2. 保存并选中这份配置，使用规则模式，开启系统代理。首次加载需要能直连机场订阅地址。订阅应提供 Mihomo 可读的节点，例如含 `proxies` 列表的 Clash YAML。机场自带规则和分组不会导入。
+3. 在代理页检查 `Default Proxy`，初始取订阅首个节点，可手动选美国等出口。若首项为流量提示或不可用，请切换到可用节点并刷新规则集。在运行配置中确认三份规则集均已加载。
+
+节点和规则每 24 小时刷新，规则通过 Default Proxy 拉取。局域网常用私网 IP 和本地域名优先直连，随后依次匹配中国服务（DIRECT）、大流量（High Traffic，默认直连）、海外传输（High Traffic Proxy，默认跟随 Default Proxy）。其余请求走 Default Proxy。两组大流量都能单独选节点。校园 VPN、Tailscale 等特殊路由请按设备自行前置。
+
+`python3 mihomo.py` 从现有三份 Surge 文件生成 [Mihomo 规则集](mihomo/)，保留精确域名、后缀和通配符，跳过微软的三条 URL-REGEX 路径规则，相关请求继续匹配后续规则。GitHub Actions 会同步更新三份列表。
+
+如远端尚未发布或无法访问 GitHub，可运行 `python3 mihomo.py --standalone ~/Downloads/Verge.yaml` 生成内嵌版（输出文件须不存在），按同样步骤使用。内嵌版只自动更新节点，更新规则需重新生成。
+
 ## 接入与迁移
 
 从 `deemoe404/surge-cn-companies` 迁移时，把订阅地址中的仓库名改为 `surge-rules`。旧版大流量用户请整行替换为下面的 RULE-SET，并删除重复的 SharePoint 通配符和两条微软 PKI 规则。原有 High Traffic 组只保留一个。
