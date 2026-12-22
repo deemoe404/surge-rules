@@ -2,7 +2,7 @@
 
 四份可以独立使用的 Surge 订阅。中国服务默认直连，Apple Intelligence 可单独选择出口，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，其他请求沿用自己的默认策略。
 
-<!-- counts -->中国服务 2989 条，大流量直连 194 条，大流量代理 24 条。
+<!-- counts -->中国服务 2990 条，大流量直连 187 条，大流量代理 24 条。
 
 | 订阅原文 | Surge 类型 | 匹配范围 | 示例策略 |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 1. **专用网络**。如需校园 VPN、Tailscale 或本地管理域名，先保留自己的专用路由和例外，放在通用直连之前。这些设备配置不随订阅分发。
 2. **本机与局域网**。`.local`、`localhost` 和内置 LAN 集合直连。`no-resolve` 避免为了判断 LAN 地址额外解析域名。
 3. **中国服务**。命中 `direct.txt` 就直连，优先于大流量组。不会按整个 `.cn` 后缀或 GeoIP 兜底。
-4. **Apple Intelligence**。放在大流量规则之前，使 mask-api.icloud.com 优先于 .icloud.com 匹配。该域名也用于 iCloud 私密代理，gspe1-ssl.ls.apple.com 可能影响地图地区判断。切换出口不保证解除限流。
+4. **Apple Intelligence**。独立匹配 mask-api.icloud.com。该域名也用于 iCloud 私密代理，gspe1-ssl.ls.apple.com 可能影响地图地区判断。切换出口不保证解除限流。
 5. **大流量服务**。在 Surge 的 Policy 页面切换 `High Traffic`。默认 DIRECT，下载困难时可选 United State。选择影响全组，按域名或路径匹配，不判断文件大小。共用域名上的小请求也会一起切换。
 6. **大流量代理**。默认 Mullvad，需手动切换备用出口。Mullvad 不可用时不会自动回退。
 7. **其余请求**。示例中未匹配或 DNS 解析失败的请求交给 United State。四个订阅都不会自行创建代理节点。
@@ -70,7 +70,7 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 
 | 分类 | 收录内容 | 边界 |
 | --- | --- | --- |
-| Apple | 系统更新、App Store、iTunes、Apple Music 音视频、iCloud、CloudKit | Apple ID、APNs 等未命中的服务走后续规则 |
+| Apple | 系统更新、App Store、iTunes、Apple Music 音视频、iCloud 内容传输（icloud-content.com） | icloud.com.cn 归国内直连，其他未命中的 iCloud、CloudKit、Apple ID 和 APNs 请求走后续规则 |
 | 微软 | Windows Update、Office、商店分发、OneDrive 及部分 Teams 静态资源 | 不放行整个微软官网、登录服务或 SharePoint |
 | 游戏 | Steam、Epic、Xbox、EA、暴雪、育碧、GOG、PlayStation、Nintendo 等下载主机 | Steam 商店、社区及 Epic 登录不在此组 |
 | 驱动与软件 | NVIDIA、AMD、Intel、JetBrains、Adobe、Autodesk 部分下载主机 | 不覆盖这些公司的所有域名，也不保证各地直连速度 |
@@ -115,7 +115,7 @@ git diff --stat
 <!-- generated-rules -->
 
 <details>
-<summary>中国服务 · DOMAIN-SET（2989 条）</summary>
+<summary>中国服务 · DOMAIN-SET（2990 条）</summary>
 
 ```text
 .00cdn.com
@@ -1576,6 +1576,7 @@ git diff --stat
 .icbkfs.com
 .icbkus.com
 .iciba.com
+.icloud.com.cn
 .icntvcdn.com
 .iconfont.cn
 .icourse163.org
@@ -3130,17 +3131,14 @@ DOMAIN,inference.issuer.apple.com
 </details>
 
 <details>
-<summary>大流量服务 · RULE-SET（194 条）</summary>
+<summary>大流量服务 · RULE-SET（187 条）</summary>
 
 ```text
 DOMAIN-SUFFIX,1drv.com
 DOMAIN-SUFFIX,1drvusercontent.com
 DOMAIN-SUFFIX,aa-rt.sharepoint.com
-DOMAIN-SUFFIX,apple-cloudkit.com
-DOMAIN-SUFFIX,apple-livephotoskit.com
 DOMAIN-SUFFIX,apps.apple.com
 DOMAIN-SUFFIX,appstore.com
-DOMAIN-SUFFIX,apzones.com
 DOMAIN-SUFFIX,azuremigrate.download.prss.microsoft.com
 DOMAIN-SUFFIX,azuremigratetest.download.prss.microsoft.com
 DOMAIN-SUFFIX,azurestackhub.download.prss.microsoft.com
@@ -3173,14 +3171,10 @@ DOMAIN-SUFFIX,egdownload.fastly-edge.com
 DOMAIN-SUFFIX,epicgamescdn.com
 DOMAIN-SUFFIX,f.c2r.ts.cdn.office.net
 DOMAIN-SUFFIX,icloud-content.com
-DOMAIN-SUFFIX,icloud.apple.com
-DOMAIN-SUFFIX,icloud.com
-DOMAIN-SUFFIX,icloud.com.cn
 DOMAIN-SUFFIX,iosapps.itunes.apple.com
 DOMAIN-SUFFIX,iosapps.itunes.g.aaplimg.com
 DOMAIN-SUFFIX,itacademy.download.prss.microsoft.com
 DOMAIN-SUFFIX,itacademyuat.download.prss.microsoft.com
-DOMAIN-SUFFIX,iwork.apple.com
 DOMAIN-SUFFIX,lex.download.prss.microsoft.com
 DOMAIN-SUFFIX,lexuat.download.prss.microsoft.com
 DOMAIN-SUFFIX,livefilestore.com

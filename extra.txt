@@ -24,3 +24,6 @@ ke.com goofish.com zhuanzhuan.com hellobike.com hello-inc.com 133.cn
 # Rail, airlines, utilities and specific public services
 12306.cn 95306.cn ceair.com csair.cn csair.com
 sgcc.com.cn esgcc.com.cn csg.cn nhsa.gov.cn 122.gov.cn chinatax.gov.cn
+
+# 中国大陆 iCloud 服务
+icloud.com.cn

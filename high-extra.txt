@@ -41,15 +41,8 @@ play.itunes.apple.com
 # Apple Music 音视频
 aod.itunes.apple.com
 mvod.itunes.apple.com
-# iCloud
-.icloud.com
-.icloud.com.cn
+# iCloud 内容传输
 .icloud-content.com
-.apple-cloudkit.com
-.apple-livephotoskit.com
-.apzones.com
-.icloud.apple.com
-.iwork.apple.com
 # OneDrive
 .aa-rt.sharepoint.com
 .microsoftpersonalcontent.com

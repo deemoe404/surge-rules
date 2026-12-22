@@ -1457,6 +1457,7 @@
 .icbkfs.com
 .icbkus.com
 .iciba.com
+.icloud.com.cn
 .icntvcdn.com
 .iconfont.cn
 .icourse163.org

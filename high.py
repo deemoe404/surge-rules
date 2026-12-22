@@ -69,11 +69,15 @@ def redundant(rule):
 
 rules = {r for r in rules if not redundant(r)}
 for host in ('transfer.gr.global.aa-rt.sharepoint.com files.microsoftpersonalcontent.com '
-             'swcdn.apple.com apps.apple.com www.icloud.com public.dm.files.1drv.com '
+             'swcdn.apple.com apps.apple.com cvws.icloud-content.com public.dm.files.1drv.com '
              'download.windowsupdate.com officecdn.microsoft.com cdn.steamcontent.com '
              'download.epicgames.com download.xbox.com drivers.amd.com dl.appstreaming.autodesk.com').split():
     if not hit(host, rules):
         raise ValueError('Missing '+host)
+for host in ('www.icloud.com mask-api.icloud.com icloud.com.cn p212-contacts.icloud.com.cn '
+             'api.apple-cloudkit.com apple-livephotoskit.com apzones.com icloud.apple.com iwork.apple.com').split():
+    if hit(host, rules):
+        raise ValueError('Unexpected high traffic rule for '+host)
 # Preserve exact vs suffix matching. Do not import arbitrary upstream regexes.
 # Match the cache URL shape without pinning a rotating edge IP or logging signed URLs.
 cache = (r'^http://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(?::80)?/filestreamingservice/files/'
