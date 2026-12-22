@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [mihomo.py, mihomo/verge.yaml, high-traffic-proxy.list, companies.txt, extra.txt, overseas.txt, generate.py, high.py, high-extra.txt, high-exclude.txt, .github/workflows/update.yml]
+    paths: [mihomo.py, mihomo/verge.yaml, apple-intelligence.list, high-traffic-proxy.list, companies.txt, extra.txt, overseas.txt, generate.py, high.py, high-extra.txt, high-exclude.txt, .github/workflows/update.yml]
 permissions:
   contents: write
 concurrency:

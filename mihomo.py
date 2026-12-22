@@ -35,7 +35,8 @@ def main():
     profile = (OUT / 'verge.yaml').read_text(encoding='utf-8')
     prefix, providers = profile.split('\nrule-providers:\n')
     providers, rules = providers.split('\nrules:\n')
-    for name, source in [('cn-services', 'direct.txt'), ('downloads', 'high-traffic.list'),
+    for name, source in [('cn-services', 'direct.txt'), ('apple-intelligence', 'apple-intelligence.list'),
+                         ('downloads', 'high-traffic.list'),
                          ('transfers', 'high-traffic-proxy.list')]:
         lines = convert(source)
         target = OUT / Path(source).with_suffix('.list')

@@ -15,6 +15,10 @@ proxy-groups:
   - name: Default Proxy
     type: select
     use: [Airport]
+  - name: Apple Intelligence
+    type: select
+    proxies: [Default Proxy, DIRECT]
+    use: [Airport]
   - name: High Traffic
     type: select
     proxies: [DIRECT, Default Proxy]
@@ -30,6 +34,13 @@ rule-providers:
     behavior: classical
     format: text
     url: https://raw.githubusercontent.com/deemoe404/surge-rules/main/mihomo/direct.list
+    interval: 86400
+    proxy: Default Proxy
+  apple-intelligence:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/deemoe404/surge-rules/main/mihomo/apple-intelligence.list
     interval: 86400
     proxy: Default Proxy
   downloads:
@@ -59,6 +70,7 @@ rules:
   - IP-CIDR,fc00::/7,DIRECT,no-resolve
   - IP-CIDR,fe80::/10,DIRECT,no-resolve
   - RULE-SET,cn-services,DIRECT
+  - RULE-SET,apple-intelligence,Apple Intelligence
   - RULE-SET,downloads,High Traffic
   - RULE-SET,transfers,High Traffic Proxy
   - MATCH,Default Proxy

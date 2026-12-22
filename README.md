@@ -1,12 +1,13 @@
 # Surge Rules
 
-三份可以独立使用的 Surge 订阅。中国服务默认直连，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，其他请求沿用自己的默认策略。
+四份可以独立使用的 Surge 订阅。中国服务默认直连，Apple Intelligence 可单独选择出口，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，其他请求沿用自己的默认策略。
 
 <!-- counts -->中国服务 3362 条，大流量直连 194 条，大流量代理 24 条。
 
 | 订阅原文 | Surge 类型 | 匹配范围 | 示例策略 |
 | --- | --- | --- | --- |
 | [direct.txt](https://raw.githubusercontent.com/deemoe404/surge-rules/main/direct.txt) | DOMAIN-SET | 中国企业和选定的国内服务 | DIRECT |
+| [apple-intelligence.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/apple-intelligence.list) | RULE-SET | Siri、云端推理、地区检测及令牌服务 | Apple Intelligence |
 | [high-traffic.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic.list) | RULE-SET | 下载、更新、云盘和少量路径特例 | High Traffic |
 | [high-traffic-proxy.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic-proxy.list) | RULE-SET | 海外文件、镜像、软件包和影音传输 | High Traffic Proxy |
 
@@ -14,11 +15,11 @@
 
 1. 在「订阅」中新建本地配置（Local），把 [verge.yaml](mihomo/verge.yaml) 全文粘进去。只替换单引号里的 `https://example.invalid/REPLACE_WITH_SUBSCRIPTION_URL`，保留引号。请在本地副本填写，勿把真实订阅提交到 Git。
 2. 保存并选中这份配置，使用规则模式，开启系统代理。首次加载需要能直连机场订阅地址。订阅应提供 Mihomo 可读的节点，例如含 `proxies` 列表的 Clash YAML。机场自带规则和分组不会导入。
-3. 在代理页检查 `Default Proxy`，初始取订阅首个节点，可手动选美国等出口。若首项为流量提示或不可用，请切换到可用节点并刷新规则集。在运行配置中确认三份规则集均已加载。
+3. 在代理页检查 `Default Proxy`，初始取订阅首个节点，可手动选美国等出口。若首项为流量提示或不可用，请切换到可用节点并刷新规则集。在运行配置中确认四份规则集均已加载。
 
-节点和规则每 24 小时刷新，规则通过 Default Proxy 拉取。局域网常用私网 IP 和本地域名优先直连，随后依次匹配中国服务（DIRECT）、大流量（High Traffic，默认直连）、海外传输（High Traffic Proxy，默认跟随 Default Proxy）。其余请求走 Default Proxy。两组大流量都能单独选节点。校园 VPN、Tailscale 等特殊路由请按设备自行前置。
+节点和规则每 24 小时刷新，规则通过 Default Proxy 拉取。局域网常用私网 IP 和本地域名优先直连，随后依次匹配中国服务（DIRECT）、Apple Intelligence（默认跟随 Default Proxy）、大流量（High Traffic，默认直连）、海外传输（High Traffic Proxy，默认跟随 Default Proxy）。其余请求走 Default Proxy。两组大流量都能单独选节点。校园 VPN、Tailscale 等特殊路由请按设备自行前置。
 
-`python3 mihomo.py` 从现有三份 Surge 文件生成 [Mihomo 规则集](mihomo/)，保留精确域名、后缀和通配符，跳过微软的三条 URL-REGEX 路径规则，相关请求继续匹配后续规则。GitHub Actions 会同步更新三份列表。
+`python3 mihomo.py` 从现有四份 Surge 文件生成 [Mihomo 规则集](mihomo/)，保留精确域名、后缀和通配符，跳过微软的三条 URL-REGEX 路径规则，相关请求继续匹配后续规则。GitHub Actions 会同步更新四份列表。
 
 如远端尚未发布或无法访问 GitHub，可运行 `python3 mihomo.py --standalone ~/Downloads/Verge.yaml` 生成内嵌版（输出文件须不存在），按同样步骤使用。内嵌版只自动更新节点，更新规则需重新生成。
 
@@ -30,6 +31,7 @@
 
 ```ini
 [Proxy Group]
+Apple Intelligence = select, United State, DIRECT
 High Traffic Proxy = select, Mullvad, Bandwagon-US, FatCat
 High Traffic = select, DIRECT, United State
 
@@ -38,6 +40,7 @@ DOMAIN-SUFFIX,local,DIRECT
 DOMAIN,localhost,DIRECT
 RULE-SET,LAN,DIRECT,no-resolve
 DOMAIN-SET,https://raw.githubusercontent.com/deemoe404/surge-rules/main/direct.txt,DIRECT
+RULE-SET,https://raw.githubusercontent.com/deemoe404/surge-rules/main/apple-intelligence.list,Apple Intelligence
 RULE-SET,https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic.list,High Traffic
 RULE-SET,https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic-proxy.list,High Traffic Proxy
 FINAL,United State,dns-failed
@@ -50,9 +53,10 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 1. **专用网络**。如需校园 VPN、Tailscale 或本地管理域名，先保留自己的专用路由和例外，放在通用直连之前。这些设备配置不随订阅分发。
 2. **本机与局域网**。`.local`、`localhost` 和内置 LAN 集合直连。`no-resolve` 避免为了判断 LAN 地址额外解析域名。
 3. **中国服务**。命中 `direct.txt` 就直连，优先于大流量组。不会按整个 `.cn` 后缀或 GeoIP 兜底。
-4. **大流量服务**。在 Surge 的 Policy 页面切换 `High Traffic`。默认 DIRECT，下载困难时可选 United State。选择影响全组，按域名或路径匹配，不判断文件大小。共用域名上的小请求也会一起切换。
-5. **大流量代理**。默认 Mullvad，需手动切换备用出口。Mullvad 不可用时不会自动回退。
-6. **其余请求**。示例中未匹配或 DNS 解析失败的请求交给 United State。三个订阅都不会自行创建代理节点。
+4. **Apple Intelligence**。放在大流量规则之前，使 mask-api.icloud.com 优先于 .icloud.com 匹配。该域名也用于 iCloud 私密代理，gspe1-ssl.ls.apple.com 可能影响地图地区判断。切换出口不保证解除限流。
+5. **大流量服务**。在 Surge 的 Policy 页面切换 `High Traffic`。默认 DIRECT，下载困难时可选 United State。选择影响全组，按域名或路径匹配，不判断文件大小。共用域名上的小请求也会一起切换。
+6. **大流量代理**。默认 Mullvad，需手动切换备用出口。Mullvad 不可用时不会自动回退。
+7. **其余请求**。示例中未匹配或 DNS 解析失败的请求交给 United State。四个订阅都不会自行创建代理节点。
 
 ## 中国服务的收录边界
 
@@ -106,7 +110,7 @@ git diff --stat
 
 ## 完整规则清单
 
-以下逐条列出三份订阅的匹配条件，实际生效顺序取决于本地配置。
+以下逐条列出四份订阅的匹配条件，实际生效顺序取决于本地配置。
 
 <!-- generated-rules -->
 
@@ -3476,6 +3480,24 @@ wetv.qq.com
 wlog.kuaishou.com
 www.edu.cn
 ykimg.alicdn.com
+```
+
+</details>
+
+<details>
+<summary>Apple Intelligence · RULE-SET（10 条）</summary>
+
+```text
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,guzzoni.apple.com
+DOMAIN-SUFFIX,siri.apple.com
+DOMAIN,api-siri-prod.apple.com
+DOMAIN,apple-relay.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,cp4.cloudflare.com
+DOMAIN,mask-api.icloud.com
+DOMAIN,inference.issuer.apple.com
 ```
 
 </details>

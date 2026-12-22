@@ -124,6 +124,7 @@ if text.count(marker) != 1:
     raise ValueError('README rules marker missing or duplicated')
 text = text.split(marker)[0] + marker + '\n'
 for title, filename in [('中国服务 · DOMAIN-SET', 'direct.txt'),
+                        ('Apple Intelligence · RULE-SET', 'apple-intelligence.list'),
                         ('大流量服务 · RULE-SET', 'high-traffic.list'),
                         ('大流量代理 · RULE-SET', 'high-traffic-proxy.list')]:
     rows = list(lines(base/filename))
