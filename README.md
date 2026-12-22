@@ -93,6 +93,8 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 
 [GitHub Actions](https://github.com/deemoe404/surge-rules/actions/workflows/update.yml) 每天北京时间 04:23 计划构建，也可手动触发。输入文件变更会触发更新。检查关键域名、排除冲突和数量变化，超过 20% 时需人工复核。检查失败不会自动发布该次构建结果。客户端按自己的刷新周期拉取。
 
+手动更新请先推送分支，再通过 PR 合入 main。提交前运行 `python3 mihomo.py` 同步列表，再运行 `python3 check_conflicts.py`。必需检查 `subscription-conflicts` 对比四组订阅的六种组合，检查精确域名、后缀、现有前缀通配模式和微软路径规则涉及的主机。新增未支持的匹配语法会阻止发布。Mihomo 必须与 Surge 对应（省略三条 URL-REGEX）。定时任务在生成后再次检查，只有通过的提交才能更新 main。
+
 修改输入后可在仓库根目录复现。不要手动编辑生成文件或下方自动明细。
 
 ```bash

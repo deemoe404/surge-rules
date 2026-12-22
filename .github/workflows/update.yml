@@ -5,9 +5,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [mihomo.py, mihomo/verge.yaml, apple-intelligence.list, high-traffic-proxy.list, companies.txt, extra.txt, overseas.txt, generate.py, high.py, high-extra.txt, high-exclude.txt, .github/workflows/update.yml]
+    paths: [check_conflicts.py, test_conflicts.py, mihomo.py, mihomo/verge.yaml, apple-intelligence.list, high-traffic-proxy.list, companies.txt, extra.txt, overseas.txt, generate.py, high.py, high-extra.txt, high-exclude.txt, .github/workflows/update.yml]
 permissions:
   contents: write
+  statuses: write
 concurrency:
   group: refresh-main
   cancel-in-progress: false
@@ -35,11 +36,25 @@ jobs:
           curl -fsSL --retry 3 --max-time 45 https://ruleset.skk.moe/List/domainset/game-download.conf -o "$RUNNER_TEMP/game-download"
           python3 high.py "$RUNNER_TEMP/dlc/data" "$RUNNER_TEMP"
           python3 mihomo.py
+      - name: Validate generated subscriptions
+        run: |
+          python3 -m unittest test_conflicts
+          python3 check_conflicts.py
       - name: Publish changed domains
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- direct.txt high-traffic.list README.md mihomo/*.list
           git diff --cached --quiet && exit 0
           git commit -m "Refresh domains from $(git -C "$RUNNER_TEMP/dlc" rev-parse --short HEAD)"
+          # GITHUB_TOKEN pushes do not start a second workflow. Report the
+          # validation on the exact generated commit before updating main.
+          candidate="refs/heads/refresh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git push origin "HEAD:$candidate"
+          trap 'git push origin --delete "$candidate"' EXIT
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$(git rev-parse HEAD)" \
+            -f state=success -f context=subscription-conflicts \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           git push origin HEAD:main
