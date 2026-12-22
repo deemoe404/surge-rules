@@ -67,8 +67,27 @@ for line in (base/'extra.txt').read_text().splitlines():
         rules.add(('' if kind else '.') + host)
 suffixes = {r[1:] for r in excluded if r.startswith('.')}
 rules = {rule for rule in rules if rule not in excluded and not matches(rule.lstrip('.'), suffixes)}
+# Only suffix rules cover descendants. An exact rule also yields to a
+# suffix for the same host. Check whole labels, never partial endings.
+def redundant(rule, entries):
+    labels = rule.lstrip('.').split('.')
+    start = 1 if rule.startswith('.') else 0
+    return any('.' + '.'.join(labels[i:]) in entries for i in range(start, len(labels)))
+
+
+original = rules
+rules = {r for r in original if not redundant(r, original)}
+direct_suffixes = {r[1:] for r in rules if r.startswith('.')}
+for removed in original - rules:
+    if not matches(removed.lstrip('.'), direct_suffixes):
+        raise ValueError('Lost direct coverage: ' + removed)
+print(len(original - rules), 'redundant direct rules removed')
+
+
 def hit(host):
-    return host in rules or matches(host,{r[1:] for r in rules if r.startswith('.')})
+    return host in rules or matches(host, direct_suffixes)
+
+
 for host in 'www.qq.com wechat.com douyin.com capcut.cn jianying.com feishu.cn larkoffice.com coze.cn trae.cn doubao.com bilibili.com iqiyi.com ctrip.com xiaohongshu.com mihoyo.com taobao.com dewu.com qidian.com www.dji.com www.bilibili.com www.sf-express.com www.cnki.net kimi.com www.baidu.com www.12306.cn gitee.com www.edu.cn www.ems.com.cn bambulab.com www.jlc.com www.byd.com www.wanfangdata.com.cn www.360.cn www.cctv.com'.split():
     if not hit(host):
         raise ValueError('missing '+host)
