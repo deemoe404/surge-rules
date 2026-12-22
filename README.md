@@ -2,7 +2,7 @@
 
 三份可以独立使用的 Surge 订阅。中国服务默认直连，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，其他请求沿用自己的默认策略。
 
-<!-- counts -->中国服务 3362 条，大流量直连 192 条，大流量代理 24 条。
+<!-- counts -->中国服务 3362 条，大流量直连 194 条，大流量代理 24 条。
 
 | 订阅原文 | Surge 类型 | 匹配范围 | 示例策略 |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 
 | 分类 | 收录内容 | 边界 |
 | --- | --- | --- |
-| Apple | 系统更新、App Store、iTunes、iCloud、CloudKit | Apple ID、APNs 等未命中的服务走后续规则 |
+| Apple | 系统更新、App Store、iTunes、Apple Music 音视频、iCloud、CloudKit | Apple ID、APNs 等未命中的服务走后续规则 |
 | 微软 | Windows Update、Office、商店分发、OneDrive 及部分 Teams 静态资源 | 不放行整个微软官网、登录服务或 SharePoint |
 | 游戏 | Steam、Epic、Xbox、EA、暴雪、育碧、GOG、PlayStation、Nintendo 等下载主机 | Steam 商店、社区及 Epic 登录不在此组 |
 | 驱动与软件 | NVIDIA、AMD、Intel、JetBrains、Adobe、Autodesk 部分下载主机 | 不覆盖这些公司的所有域名，也不保证各地直连速度 |
@@ -3481,7 +3481,7 @@ ykimg.alicdn.com
 </details>
 
 <details>
-<summary>大流量服务 · RULE-SET（192 条）</summary>
+<summary>大流量服务 · RULE-SET（194 条）</summary>
 
 ```text
 DOMAIN-SUFFIX,1drv.com
@@ -3581,6 +3581,7 @@ DOMAIN-SUFFIX,wmsjsteam.com
 DOMAIN-SUFFIX,wup.eshop.nintendo.net
 DOMAIN-SUFFIX,wup.shop.nintendo.net
 DOMAIN-SUFFIX,xz.pphimalayanrt.com
+DOMAIN,aod.itunes.apple.com
 DOMAIN,appldnld.apple.com
 DOMAIN,assets1.xboxlive.cn
 DOMAIN,assets1.xboxlive.com
@@ -3635,6 +3636,7 @@ DOMAIN,level3.blizzard.com
 DOMAIN,level3.ssl.blizzard.com
 DOMAIN,marketing-sections.gog.com
 DOMAIN,mesu.apple.com
+DOMAIN,mvod.itunes.apple.com
 DOMAIN,origin-a.akamaihd.net
 DOMAIN,oscdn.apple.com
 DOMAIN,osrecovery.apple.com

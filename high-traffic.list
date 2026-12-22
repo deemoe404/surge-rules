@@ -97,6 +97,7 @@ DOMAIN-SUFFIX,wmsjsteam.com
 DOMAIN-SUFFIX,wup.eshop.nintendo.net
 DOMAIN-SUFFIX,wup.shop.nintendo.net
 DOMAIN-SUFFIX,xz.pphimalayanrt.com
+DOMAIN,aod.itunes.apple.com
 DOMAIN,appldnld.apple.com
 DOMAIN,assets1.xboxlive.cn
 DOMAIN,assets1.xboxlive.com
@@ -151,6 +152,7 @@ DOMAIN,level3.blizzard.com
 DOMAIN,level3.ssl.blizzard.com
 DOMAIN,marketing-sections.gog.com
 DOMAIN,mesu.apple.com
+DOMAIN,mvod.itunes.apple.com
 DOMAIN,origin-a.akamaihd.net
 DOMAIN,oscdn.apple.com
 DOMAIN,osrecovery.apple.com
