@@ -2,7 +2,7 @@
 
 四份可以独立使用的 Surge 订阅。中国服务默认直连，Apple Intelligence 可单独选择出口，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，其他请求沿用自己的默认策略。
 
-<!-- counts -->中国服务 3008 条，大流量直连 187 条，大流量代理 24 条。
+<!-- counts -->中国服务 3108 条，大流量直连 187 条，大流量代理 24 条。
 
 | 订阅原文 | Surge 类型 | 匹配范围 | 示例策略 |
 | --- | --- | --- | --- |
@@ -64,6 +64,7 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 
 - 按产品区分国内外服务。保留抖音、剪映、飞书等国内产品，剔除上游 tiktok、bytedance-ai-!cn、webnovel、hoyoverse 子树，再按 [海外排除表](overseas.txt) 排除 CapCut、Lark 等域名。排除只让请求继续匹配，不能强制指定出口。
 - 阿里云、腾讯云、华为云和火山引擎的国内官网、登录和控制台走直连。腾讯云沿用已有的 `.tencent.com`，阿里云用 `.console.aliyun.com` 覆盖产品控制台，其余新增入口按完整主机名匹配。华为云根域仅精确匹配。共享存储、CDN 和 API 不随官网一起放行。
+- 企业和校园邮箱收录 [Coremail 校园邮](https://support.coremail.cn/Q-6/060021.html) 与 [企业邮](https://support.coremail.cn/Q-6/060022.html)，按主机名补充 [阿里邮箱](https://help.aliyun.com/zh/document_detail/467938.html)、[263](https://www.263.net/blog/8267.html)、[TOM](https://qiye.tom.com/webmail-static/help/companycom/qy_server_url_set.htm)、[35](https://mail.35.com/) 和部分高校邮箱。高校自建域名只匹配列出的主机。请把校园 VPN 规则放在本订阅之前。
 - 跳过部分共享云分类和托管域名，如 gitee.io、github.io 和公有云共享后缀。不会全局删除所有带海外属性的条目。社区域名分类可能误收第三方资源，不能用于证明公司法律归属。
 - 父域规则也覆盖海外共用主机，如 `wetv.qq.com`。若要改变某个子域的去向，可在订阅之前写本地特例。排除项被更宽的直连规则覆盖时，生成器会报错。
 
@@ -118,7 +119,7 @@ git diff --stat
 <!-- generated-rules -->
 
 <details>
-<summary>中国服务 · DOMAIN-SET（3008 条）</summary>
+<summary>中国服务 · DOMAIN-SET（3108 条）</summary>
 
 ```text
 .00cdn.com
@@ -959,6 +960,7 @@ git diff --stat
 .coolapk.com
 .coolapkmarket.com
 .coolapkmarket.net
+.coremail.cn
 .coze-dns-01.com
 .coze.cn
 .coze.email
@@ -1583,6 +1585,7 @@ git diff --stat
 .icloud.com.cn
 .icntvcdn.com
 .iconfont.cn
+.icoremail.net
 .icourse163.org
 .icphoto.cn
 .ics.design
@@ -3109,21 +3112,119 @@ git diff --stat
 .zxhgroup.com
 .zxsales.cn
 .zygbdszt.net.cn
+263.net
 account.aliyun.com
 account.huaweicloud.com
 account.volcengine.com
+alimail-cn-web.aliyuncs.com
+alimail-cn.aliyuncs.com
 aliyun.com
 auth.huaweicloud.com
 auth.volcengine.com
 console.huaweicloud.com
 console.volcengine.com
+corpmail.tom.com
 edu.cn
+email.bnu.edu.cn
+email.sdu.edu.cn
+email.ustc.edu.cn
+help.cstnet.cn
 huaweicloud.com
+imap.263.net
+imap.msg.sufe.edu.cn
+imap.pku.edu.cn
+imap.qiye.aliyun.com
+imap.qy.tom.com
+imap.shiep.edu.cn
+imap.stu.sufe.edu.cn
+imap.zju.edu.cn
 login.aliyun.com
+mail.263.net
+mail.35.com
+mail.aliyun.com
+mail.alumni.sjtu.edu.cn
+mail.bnu.edu.cn
+mail.buaa.edu.cn
+mail.buct.edu.cn
+mail.ccnu.edu.cn
+mail.china-channel.com
+mail.cstnet.cn
+mail.dhu.edu.cn
+mail.ecnu.edu.cn
+mail.ecust.edu.cn
+mail.fudan.edu.cn
+mail.fudan.sh.cn
+mail.hit.edu.cn
+mail.hust.edu.cn
+mail.imu.edu.cn
+mail.m.fudan.edu.cn
+mail.msg.sufe.edu.cn
+mail.mxhichina.com
+mail.nankai.edu.cn
+mail.nju.edu.cn
+mail.njust.edu.cn
+mail.pku.edu.cn
+mail.ruc.edu.cn
+mail.scu.edu.cn
+mail.sem.tsinghua.edu.cn
+mail.seu.edu.cn
+mail.shiep.edu.cn
+mail.shnu.edu.cn
+mail.shu.edu.cn
+mail.sjtu.edu.cn
+mail.smail.shnu.edu.cn
+mail.stu.ecnu.edu.cn
+mail.stu.scu.edu.cn
+mail.stu.xmu.edu.cn
+mail.sufe.edu.cn
+mail.sysu.edu.cn
+mail.sz.tsinghua.edu.cn
+mail.tju.edu.cn
+mail.tom.com
+mail.tongji.edu.cn
+mail.tsinghua.edu.cn
+mail.uestc.edu.cn
+mail.ustc.edu.cn
+mail.whut.edu.cn
+mail.xmu.edu.cn
+mail.ycit.edu.cn
+mail.zju.edu.cn
+mail3.sysu.edu.cn
+mails.pku.edu.cn
+mails.tsinghua.edu.cn
+mailsupport.aliyun.com
+newmail.shu.edu.cn
 passport.aliyun.com
+pop.263.net
+pop.pku.edu.cn
+pop.qiye.aliyun.com
+pop.qy.tom.com
+pop.shiep.edu.cn
+pop3.mail.aliyun.com
+qiye.aliyun.com
+qiye.tom.com
 ram.aliyun.com
 signin.aliyun.com
+smail.nju.edu.cn
+smtp.263.net
+smtp.bnu.edu.cn
+smtp.msg.sufe.edu.cn
+smtp.pku.edu.cn
+smtp.qiye.aliyun.com
+smtp.qy.tom.com
+smtp.shiep.edu.cn
+smtp.shu.edu.cn
+smtp.stu.sufe.edu.cn
+smtp.tongji.edu.cn
+smtp.tsinghua.edu.cn
+smtp.zju.edu.cn
+stu.mail.ecust.edu.cn
+stumail.ycit.edu.cn
 volcengine.com
+webmail.dhu.edu.cn
+webmail.shiep.edu.cn
+webmail.xjtu.edu.cn
+www.263.net
 www.aliyun.com
 www.edu.cn
 www.huaweicloud.com

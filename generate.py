@@ -91,6 +91,20 @@ def hit(host):
 for host in 'icloud.com.cn p212-contacts.icloud.com.cn www.qq.com wechat.com douyin.com capcut.cn jianying.com feishu.cn larkoffice.com coze.cn trae.cn doubao.com bilibili.com iqiyi.com ctrip.com xiaohongshu.com mihoyo.com taobao.com dewu.com qidian.com www.dji.com www.bilibili.com www.sf-express.com www.cnki.net kimi.com www.baidu.com www.12306.cn gitee.com www.edu.cn www.ems.com.cn bambulab.com www.jlc.com www.byd.com www.wanfangdata.com.cn www.360.cn www.cctv.com'.split():
     if not hit(host):
         raise ValueError('missing '+host)
+# Shared mail providers and exact campus endpoints, independent of local VPN overrides.
+for host in (
+    'edu.icoremail.net cmmail.icoremail.net mail.coremail.cn exmail.qq.com imap.exmail.qq.com '
+    'qiye.163.com imaphz.qiye.163.com mail.10086.cn mail.189.cn mail.sina.com mail.sohu.com '
+    'imap.qiye.aliyun.com alimail-cn-web.aliyuncs.com smtp.263.net imap.qy.tom.com mail.35.com '
+    'mail.cstnet.cn mail.shiep.edu.cn mail.fudan.edu.cn mail.stu.ecnu.edu.cn imap.pku.edu.cn'
+).split():
+    if not hit(host):
+        raise ValueError('missing mail endpoint ' + host)
+for host in ('www.fudan.edu.cn', 'auth.pku.edu.cn', 'other.mail.shiep.edu.cn',
+             'tenant.35.com', 'tenant.aliyuncs.com', 'imapw.263.net', 'spf.sg.aliyun.com',
+             'outlook.office365.com', 'mail.google.com'):
+    if hit(host):
+        raise ValueError('unexpected mail coverage ' + host)
 # Mainland portals only. Huawei's apex is an exact website entry.
 for host in (
     'aliyun.com www.aliyun.com account.aliyun.com passport.aliyun.com signin.aliyun.com '

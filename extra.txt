@@ -33,3 +33,29 @@ full:signin.aliyun.com full:login.aliyun.com full:ram.aliyun.com console.aliyun.
 # cloud.tencent.com and console.cloud.tencent.com already match .tencent.com
 full:huaweicloud.com full:www.huaweicloud.com full:auth.huaweicloud.com full:account.huaweicloud.com full:console.huaweicloud.com
 full:volcengine.com full:www.volcengine.com full:console.volcengine.com full:auth.volcengine.com full:account.volcengine.com
+# Coremail campus and enterprise hosting (support.coremail.cn/Q-6/060021.html and 060022.html)
+icoremail.net coremail.cn
+# Alibaba Mail mainland endpoints (help.aliyun.com/zh/document_detail/467938.html)
+full:qiye.aliyun.com full:imap.qiye.aliyun.com full:smtp.qiye.aliyun.com full:pop.qiye.aliyun.com
+full:mail.aliyun.com full:pop3.mail.aliyun.com full:mailsupport.aliyun.com full:mail.mxhichina.com
+full:alimail-cn.aliyuncs.com full:alimail-cn-web.aliyuncs.com
+# 263, TOM and 35. Avoid broad hosting domains and international endpoints.
+full:263.net full:www.263.net full:mail.263.net full:imap.263.net full:pop.263.net full:smtp.263.net
+full:qiye.tom.com full:corpmail.tom.com full:mail.tom.com full:imap.qy.tom.com full:pop.qy.tom.com full:smtp.qy.tom.com
+full:mail.35.com full:mail.china-channel.com
+# Campus mail only. Never cover a whole school or its general identity provider.
+full:mail.cstnet.cn full:help.cstnet.cn
+full:mail.shiep.edu.cn full:webmail.shiep.edu.cn full:smtp.shiep.edu.cn full:imap.shiep.edu.cn full:pop.shiep.edu.cn
+full:mail.sjtu.edu.cn full:mail.alumni.sjtu.edu.cn full:mail.fudan.edu.cn full:mail.m.fudan.edu.cn full:mail.fudan.sh.cn
+full:mail.tongji.edu.cn full:smtp.tongji.edu.cn full:mail.ecnu.edu.cn full:mail.stu.ecnu.edu.cn
+full:mail.shu.edu.cn full:newmail.shu.edu.cn full:smtp.shu.edu.cn full:mail.shnu.edu.cn full:mail.smail.shnu.edu.cn
+full:mail.ecust.edu.cn full:stu.mail.ecust.edu.cn full:mail.dhu.edu.cn full:webmail.dhu.edu.cn
+full:mail.sufe.edu.cn full:mail.msg.sufe.edu.cn full:imap.msg.sufe.edu.cn full:smtp.msg.sufe.edu.cn full:imap.stu.sufe.edu.cn full:smtp.stu.sufe.edu.cn
+full:mail.pku.edu.cn full:mails.pku.edu.cn full:pop.pku.edu.cn full:smtp.pku.edu.cn full:imap.pku.edu.cn
+full:mail.tsinghua.edu.cn full:mails.tsinghua.edu.cn full:smtp.tsinghua.edu.cn full:mail.sz.tsinghua.edu.cn full:mail.sem.tsinghua.edu.cn
+full:mail.buaa.edu.cn full:mail.ruc.edu.cn full:mail.bnu.edu.cn full:email.bnu.edu.cn full:smtp.bnu.edu.cn full:mail.buct.edu.cn
+full:mail.zju.edu.cn full:imap.zju.edu.cn full:smtp.zju.edu.cn full:mail.ustc.edu.cn full:email.ustc.edu.cn
+full:mail.nju.edu.cn full:smail.nju.edu.cn full:mail.seu.edu.cn full:mail.ycit.edu.cn full:stumail.ycit.edu.cn
+full:mail.sysu.edu.cn full:mail3.sysu.edu.cn full:mail.scu.edu.cn full:mail.stu.scu.edu.cn full:mail.uestc.edu.cn full:webmail.xjtu.edu.cn
+full:mail.hit.edu.cn full:mail.hust.edu.cn full:mail.whut.edu.cn full:mail.ccnu.edu.cn full:mail.xmu.edu.cn full:mail.stu.xmu.edu.cn
+full:mail.nankai.edu.cn full:mail.tju.edu.cn full:email.sdu.edu.cn full:mail.njust.edu.cn full:mail.imu.edu.cn
