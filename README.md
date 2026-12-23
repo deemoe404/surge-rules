@@ -2,7 +2,7 @@
 
 四份可以独立使用的 Surge 订阅。中国服务默认直连，Apple Intelligence 可单独选择出口，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，其他请求沿用自己的默认策略。
 
-<!-- counts -->中国服务 2990 条，大流量直连 187 条，大流量代理 24 条。
+<!-- counts -->中国服务 3008 条，大流量直连 187 条，大流量代理 24 条。
 
 | 订阅原文 | Surge 类型 | 匹配范围 | 示例策略 |
 | --- | --- | --- | --- |
@@ -63,6 +63,7 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 [生成器](generate.py) 递归展开 [V2Fly](https://github.com/v2fly/domain-list-community) 的 [企业及产品入口](companies.txt)。[本地补充](extra.txt) 包括科研与教育网门户、交通、电网、金融、AI、开发工具、智能家居、3D 打印和电子制造等。普通域名和 `domain:` 生成带点的后缀规则，含根域和子域。比如 `.qq.com` 覆盖 `docs.qq.com`。标记 `full:` 的域名只精确匹配，如 `www.edu.cn`。忽略关键词、正则和单标签域名。排除海外域名后，生成器移除已被同组后缀覆盖的精确规则和子域规则，并逐条验证覆盖范围。精确规则不会覆盖子域。
 
 - 按产品区分国内外服务。保留抖音、剪映、飞书等国内产品，剔除上游 tiktok、bytedance-ai-!cn、webnovel、hoyoverse 子树，再按 [海外排除表](overseas.txt) 排除 CapCut、Lark 等域名。排除只让请求继续匹配，不能强制指定出口。
+- 阿里云、腾讯云、华为云和火山引擎的国内官网、登录和控制台走直连。腾讯云沿用已有的 `.tencent.com`，阿里云用 `.console.aliyun.com` 覆盖产品控制台，其余新增入口按完整主机名匹配。华为云根域仅精确匹配。共享存储、CDN 和 API 不随官网一起放行。
 - 跳过部分共享云分类和托管域名，如 gitee.io、github.io 和公有云共享后缀。不会全局删除所有带海外属性的条目。社区域名分类可能误收第三方资源，不能用于证明公司法律归属。
 - 父域规则也覆盖海外共用主机，如 `wetv.qq.com`。若要改变某个子域的去向，可在订阅之前写本地特例。排除项被更宽的直连规则覆盖时，生成器会报错。
 
@@ -117,7 +118,7 @@ git diff --stat
 <!-- generated-rules -->
 
 <details>
-<summary>中国服务 · DOMAIN-SET（2990 条）</summary>
+<summary>中国服务 · DOMAIN-SET（3008 条）</summary>
 
 ```text
 .00cdn.com
@@ -953,6 +954,7 @@ git diff --stat
 .coloros.com
 .coloros.net
 .combofin.com
+.console.aliyun.com
 .cookicut.com
 .coolapk.com
 .coolapkmarket.com
@@ -3107,8 +3109,25 @@ git diff --stat
 .zxhgroup.com
 .zxsales.cn
 .zygbdszt.net.cn
+account.aliyun.com
+account.huaweicloud.com
+account.volcengine.com
+aliyun.com
+auth.huaweicloud.com
+auth.volcengine.com
+console.huaweicloud.com
+console.volcengine.com
 edu.cn
+huaweicloud.com
+login.aliyun.com
+passport.aliyun.com
+ram.aliyun.com
+signin.aliyun.com
+volcengine.com
+www.aliyun.com
 www.edu.cn
+www.huaweicloud.com
+www.volcengine.com
 ykimg.alicdn.com
 ```
 

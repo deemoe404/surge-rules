@@ -91,10 +91,28 @@ def hit(host):
 for host in 'icloud.com.cn p212-contacts.icloud.com.cn www.qq.com wechat.com douyin.com capcut.cn jianying.com feishu.cn larkoffice.com coze.cn trae.cn doubao.com bilibili.com iqiyi.com ctrip.com xiaohongshu.com mihoyo.com taobao.com dewu.com qidian.com www.dji.com www.bilibili.com www.sf-express.com www.cnki.net kimi.com www.baidu.com www.12306.cn gitee.com www.edu.cn www.ems.com.cn bambulab.com www.jlc.com www.byd.com www.wanfangdata.com.cn www.360.cn www.cctv.com'.split():
     if not hit(host):
         raise ValueError('missing '+host)
+# Mainland portals only. Huawei's apex is an exact website entry.
+for host in (
+    'aliyun.com www.aliyun.com account.aliyun.com passport.aliyun.com signin.aliyun.com '
+    'console.aliyun.com ecs.console.aliyun.com fecs.console.aliyun.com '
+    'cloud.tencent.com console.cloud.tencent.com '
+    'huaweicloud.com www.huaweicloud.com auth.huaweicloud.com console.huaweicloud.com '
+    'volcengine.com www.volcengine.com console.volcengine.com'
+).split():
+    if not hit(host):
+        raise ValueError('missing cloud portal ' + host)
+for zone in shared | {'aliyun.com', 'volcengine.com', 'myhuaweicloud.com', 'alibabacloud.com', 'alicdn.com'}:
+    if hit('tenant.' + zone):
+        raise ValueError('unexpected cloud suffix ' + zone)
+for host in ('bucket.oss-cn-hangzhou.aliyuncs.com', 'bucket.cos.ap-shanghai.myqcloud.com',
+             'bucket.obs.cn-north-4.myhuaweicloud.com', 'bucket.tos-cn-beijing.volces.com',
+             'obs.cn-north-4.huaweicloud.com', 'account.alibabacloud.com'):
+    if hit(host):
+        raise ValueError('unexpected cloud host ' + host)
 for rule in excluded:
     if hit(rule.lstrip('.')):
         raise ValueError('overseas domain covered by a broader direct rule: '+rule)
-for host in 'www.tiktok.com www.capcut.com open.larksuite.com example.cn www.example.edu.cn www.example.gov.cn www.microsoft.com.cn www.microsoft.com apple.com www.apple.com icloud.com github.com google.cn google.com openai.com chatgpt.com store.steampowered.com abc.com labsafe.shiep.edu.cn'.split()+list(shared):
+for host in 'www.tiktok.com www.capcut.com open.larksuite.com example.cn www.example.edu.cn www.example.gov.cn www.microsoft.com.cn www.microsoft.com apple.com www.apple.com icloud.com github.com google.cn google.com openai.com chatgpt.com store.steampowered.com abc.com labsafe.shiep.edu.cn'.split()+sorted(shared - {'huaweicloud.com'}):
     if hit(host):
         raise ValueError('unexpected '+host)
 if not 1500 < len(rules) < 15000:

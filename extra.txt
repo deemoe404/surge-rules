@@ -27,3 +27,9 @@ sgcc.com.cn esgcc.com.cn csg.cn nhsa.gov.cn 122.gov.cn chinatax.gov.cn
 
 # 中国大陆 iCloud 服务
 icloud.com.cn
+# Mainland cloud portals. Keep shared hosting and API domains out.
+full:aliyun.com full:www.aliyun.com full:account.aliyun.com full:passport.aliyun.com
+full:signin.aliyun.com full:login.aliyun.com full:ram.aliyun.com console.aliyun.com
+# cloud.tencent.com and console.cloud.tencent.com already match .tencent.com
+full:huaweicloud.com full:www.huaweicloud.com full:auth.huaweicloud.com full:account.huaweicloud.com full:console.huaweicloud.com
+full:volcengine.com full:www.volcengine.com full:console.volcengine.com full:auth.volcengine.com full:account.volcengine.com
