@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent
-FILES = ('direct.txt', 'apple-intelligence.list', 'high-traffic.list', 'high-traffic-proxy.list')
+FILES = ('direct.txt', 'apple-intelligence.list', 'high-traffic.list', 'high-traffic-proxy.list', 'proxy.txt')
 # Only high-traffic.list may contain these path rules. Check their host scopes.
 CACHE = (r'^http://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(?::80)?/filestreamingservice/files/'
          r'[^?#]+\?(?:[^&#]*&)*cacheHostOrigin=tlu\.dl\.delivery\.mp\.microsoft\.com(?:&|$)')
@@ -20,7 +20,7 @@ class Rule(NamedTuple):
 
 def parse(row, file, number):
     source = f'{file}:{number} {row}'
-    if file == 'direct.txt':
+    if file in ('direct.txt', 'proxy.txt'):
         kind = 'DOMAIN-SUFFIX' if row.startswith('.') else 'DOMAIN'
         host = row.removeprefix('.')
     else:
@@ -55,13 +55,51 @@ def overlap(a, b):
                for x, left in tails(a) for y, right in tails(b))
 
 
+def read_rules(root, name):
+    return [parse(row.strip(), name, n)
+            for n, row in enumerate((root / name).read_text().splitlines(), 1)
+            if row.strip() and not row.lstrip().startswith('#')]
+
+
+def parents(host):
+    labels = host.split('.')
+    return ['.'.join(labels[i:]) for i in range(len(labels))]
+
+
+def index_rules(rules):
+    exact, suffix, subtree, special = {}, {}, {}, []
+    for rule in rules:
+        if rule.kind not in ('DOMAIN', 'DOMAIN-SUFFIX'):
+            special.append(rule)
+            continue
+        target = exact if rule.kind == 'DOMAIN' else suffix
+        target.setdefault(rule.host, []).append(rule)
+        for parent in parents(rule.host):
+            subtree.setdefault(parent, []).append(rule)
+    return exact, suffix, subtree, special
+
+
+def conflicts(rule, index):
+    exact, suffix, subtree, special = index
+    if rule.kind == 'DOMAIN-SUFFIX':
+        yield from subtree.get(rule.host, ())
+    elif rule.kind == 'DOMAIN':
+        yield from exact.get(rule.host, ())
+    else:
+        for group in (exact, suffix):
+            for rules in group.values():
+                yield from (r for r in rules if overlap(rule, r))
+    if rule.kind in ('DOMAIN', 'DOMAIN-SUFFIX'):
+        for parent in parents(rule.host)[int(rule.kind == 'DOMAIN-SUFFIX'):]:
+            yield from suffix.get(parent, ())
+    yield from (r for r in special if overlap(rule, r))
+
+
 def check(root=ROOT):
     groups = []
     for file in FILES:
         for name in (file, 'mihomo/' + Path(file).stem + '.list'):
-            rules = [parse(row.strip(), name, n)
-                     for n, row in enumerate((root / name).read_text().splitlines(), 1)
-                     if row.strip() and not row.lstrip().startswith('#')]
+            rules = read_rules(root, name)
             if not rules:
                 raise ValueError('Empty list: ' + name)
             if name == file:
@@ -72,10 +110,10 @@ def check(root=ROOT):
                 if [r[:2] for r in rules] != expected:
                     raise ValueError('Mihomo differs from Surge: ' + name)
     errors = [f'{a.source} <-> {b.source}' for one, two in combinations(groups, 2)
-              for a in one for b in two if overlap(a, b)]
+              for index in [index_rules(one)] for b in two for a in conflicts(b, index)]
     if errors:
         raise ValueError(f'{len(errors)} cross-group conflicts:\n' + '\n'.join(errors[:50]))
-    print('All six group pairs clear. Mihomo matches Surge.')
+    print('All ten group pairs clear. Mihomo matches Surge.')
 
 
 if __name__ == '__main__':
