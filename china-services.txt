@@ -1,0 +1,28 @@
+# Direct DOMAIN-SET entry [allowed broader proxy suffix]. Exact unless prefixed with a dot.
+# China endpoints under global products
+cn.bing.com .bing.com
+support-cn.samsung.com .samsung.com
+cn.bing.net .bing.net
+cn.mm.bing.net .bing.net
+bj1.api.bing.com .bing.com
+cn.windowssearch.com .windowssearch.com
+cdn-cn.apple-mapkit.com .apple-mapkit.com
+cdn-cn1.apple-mapkit.com .apple-mapkit.com
+cdn-cn2.apple-mapkit.com .apple-mapkit.com
+cdn-cn3.apple-mapkit.com .apple-mapkit.com
+cdn-cn4.apple-mapkit.com .apple-mapkit.com
+
+# Google China advertising and measurement domains, including subdomains
+.2mdn-cn.net
+.admob-cn.com
+.app-measurement-cn.com
+.doubleclick-cn.net
+.google-analytics-cn.com
+.googleadservices-cn.com
+.googleoptimize-cn.com
+.googlesyndication-cn.com
+.googletagmanager-cn.com
+.googletagservices-cn.com
+.googletraveladservices-cn.com
+.googlevads-cn.com
+.googleads-cn.com

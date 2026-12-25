@@ -1,6 +1,7 @@
 """Build a Surge DOMAIN-SET from a local V2Fly checkout, without executing upstream code."""
 import re
 import sys
+from check_conflicts import china_services
 from pathlib import Path
 
 base = Path(__file__).resolve().parent
@@ -65,6 +66,7 @@ for line in (base/'extra.txt').read_text().splitlines():
         if kind not in ('', 'full') or not re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+', host):
             raise ValueError(item)
         rules.add(('' if kind else '.') + host)
+rules.update(china_services()[0])
 suffixes = {r[1:] for r in excluded if r.startswith('.')}
 rules = {rule for rule in rules if rule not in excluded and not matches(rule.lstrip('.'), suffixes)}
 # Only suffix rules cover descendants. An exact rule also yields to a

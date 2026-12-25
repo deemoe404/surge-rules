@@ -2,11 +2,11 @@
 
 五份可以独立使用的 Surge 订阅。中国服务默认直连，Apple Intelligence 可单独选择出口，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，已知海外域名走代理，其余请求按目标 IP 分流。
 
-<!-- counts -->中国服务 3108 条，大流量直连 187 条，大流量代理 24 条。
+<!-- counts -->中国服务 3132 条，大流量直连 187 条，大流量代理 24 条。
 
 | 订阅原文 | Surge 类型 | 匹配范围 | 示例策略 |
 | --- | --- | --- | --- |
-| [direct.txt](https://raw.githubusercontent.com/deemoe404/surge-rules/main/direct.txt) | DOMAIN-SET | 中国企业和选定的国内服务 | DIRECT |
+| [direct.txt](https://raw.githubusercontent.com/deemoe404/surge-rules/main/direct.txt) | DOMAIN-SET | 中国企业、国内服务及海外企业的中国区服务 | DIRECT |
 | [apple-intelligence.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/apple-intelligence.list) | RULE-SET | Siri、云端推理、地区检测及令牌服务 | Apple Intelligence |
 | [high-traffic.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic.list) | RULE-SET | 下载、更新、云盘和少量路径特例 | High Traffic |
 | [high-traffic-proxy.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic-proxy.list) | RULE-SET | 海外文件、镜像、软件包和影音传输 | High Traffic Proxy |
@@ -59,11 +59,13 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 4. **Apple Intelligence**。独立匹配 mask-api.icloud.com。该域名也用于 iCloud 私密代理，gspe1-ssl.ls.apple.com 可能影响地图地区判断。切换出口不保证解除限流。
 5. **大流量服务**。在 Surge 的 Policy 页面切换 `High Traffic`。默认 DIRECT，下载困难时可选 United State。选择影响全组，按域名或路径匹配，不判断文件大小。共用域名上的小请求也会一起切换。
 6. **大流量代理**。默认 Mullvad，需手动切换备用出口。Mullvad 不可用时不会自动回退。
-7. **海外域名**。命中 `proxy.txt` 直接走 United State，避免为 GeoIP 触发本地解析。`proxy.py` 递归读取 V2Fly 的 `geolocation-!cn` 和本地 `overseas.txt`，跳过关键词、正则、单标签、.cn 与 @cn 条目。与前四组重叠的后缀整条舍弃，另补 Google 和 GitHub 常用精确主机。列表只覆盖部分海外服务。
+7. **海外域名**。命中 `proxy.txt` 直接走 United State，避免为 GeoIP 触发本地解析。`proxy.py` 递归读取 V2Fly 的 `geolocation-!cn` 和本地 `overseas.txt`，跳过关键词、正则、单标签、.cn 与 @cn 条目。除明确列出的中国区主机与海外父后缀组合外，与前四组重叠的后缀整条舍弃，另补 Google 和 GitHub 常用精确主机。列表只覆盖部分海外服务。
 8. **国内 IP**。剩余请求按目标 IP 判断，CN 直连。这里不要加 `no-resolve`，否则未解析的域名可能跳过判断。IP 所在地受 DNS 和 CDN 调度影响，国内网站使用境外 IP 时仍可能走代理。
 9. **其余请求**。未匹配或 DNS 解析失败的请求交给 United State。
 
 ## 中国服务的收录边界
+
+[china-services.txt](china-services.txt) 是构建输入，合并到 `direct.txt`，无需增加订阅。第一列为直连域名，带点表示同时覆盖子域。第二列可选，只允许精确主机与指定海外父后缀重叠。例如 `cn.bing.com .bing.com` 让中国入口直连，国际版仍走代理。必须将 direct.txt 排在 proxy.txt 之前。Google 中国区广告及测量域名按后缀直连，不拦截。
 
 [生成器](generate.py) 递归展开 [V2Fly](https://github.com/v2fly/domain-list-community) 的 [企业及产品入口](companies.txt)。[本地补充](extra.txt) 包括科研与教育网门户、交通、电网、金融、AI、开发工具、智能家居、3D 打印和电子制造等。普通域名和 `domain:` 生成带点的后缀规则，含根域和子域。比如 `.qq.com` 覆盖 `docs.qq.com`。标记 `full:` 的域名只精确匹配，如 `www.edu.cn`。忽略关键词、正则和单标签域名。排除海外域名后，生成器移除已被同组后缀覆盖的精确规则和子域规则，并逐条验证覆盖范围。精确规则不会覆盖子域。
 
@@ -124,7 +126,7 @@ git diff --stat
 <!-- generated-rules -->
 
 <details>
-<summary>中国服务 · DOMAIN-SET（3108 条）</summary>
+<summary>中国服务 · DOMAIN-SET（3132 条）</summary>
 
 ```text
 .00cdn.com
@@ -181,6 +183,7 @@ git diff --stat
 .1ycdn.com
 .21cn.com
 .25pp.com
+.2mdn-cn.net
 .3.cn
 .300hu.com
 .321fenx.com
@@ -306,6 +309,7 @@ git diff --stat
 .activitybyte.com
 .adbkwai.com
 .adkwai.com
+.admob-cn.com
 .adukwai.com
 .agconnect.link
 .aiganggu.com
@@ -454,6 +458,7 @@ git diff --stat
 .apifox.cn
 .apifox.com
 .apollo.auto
+.app-measurement-cn.com
 .appjiagu.com
 .applogcdn.com
 .aqara.cn
@@ -1140,6 +1145,7 @@ git diff --stat
 .doubao.com
 .doubaoapps.com
 .doubaocdn.com
+.doubleclick-cn.net
 .doubo03.com
 .doudou.com
 .douyin.com
@@ -1389,6 +1395,15 @@ git diff --stat
 .gogokid.com.cn
 .gongyi.xin
 .goofish.com
+.google-analytics-cn.com
+.googleads-cn.com
+.googleadservices-cn.com
+.googleoptimize-cn.com
+.googlesyndication-cn.com
+.googletagmanager-cn.com
+.googletagservices-cn.com
+.googletraveladservices-cn.com
+.googlevads-cn.com
 .goselling.com
 .goto-game.com
 .goto-game.mobi
@@ -3126,6 +3141,16 @@ alimail-cn.aliyuncs.com
 aliyun.com
 auth.huaweicloud.com
 auth.volcengine.com
+bj1.api.bing.com
+cdn-cn.apple-mapkit.com
+cdn-cn1.apple-mapkit.com
+cdn-cn2.apple-mapkit.com
+cdn-cn3.apple-mapkit.com
+cdn-cn4.apple-mapkit.com
+cn.bing.com
+cn.bing.net
+cn.mm.bing.net
+cn.windowssearch.com
 console.huaweicloud.com
 console.volcengine.com
 corpmail.tom.com
@@ -3225,6 +3250,7 @@ smtp.tsinghua.edu.cn
 smtp.zju.edu.cn
 stu.mail.ecust.edu.cn
 stumail.ycit.edu.cn
+support-cn.samsung.com
 volcengine.com
 webmail.dhu.edu.cn
 webmail.shiep.edu.cn

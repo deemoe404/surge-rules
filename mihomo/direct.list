@@ -53,6 +53,7 @@ DOMAIN-SUFFIX,1y.com
 DOMAIN-SUFFIX,1ycdn.com
 DOMAIN-SUFFIX,21cn.com
 DOMAIN-SUFFIX,25pp.com
+DOMAIN-SUFFIX,2mdn-cn.net
 DOMAIN-SUFFIX,3.cn
 DOMAIN-SUFFIX,300hu.com
 DOMAIN-SUFFIX,321fenx.com
@@ -178,6 +179,7 @@ DOMAIN-SUFFIX,activity05.com
 DOMAIN-SUFFIX,activitybyte.com
 DOMAIN-SUFFIX,adbkwai.com
 DOMAIN-SUFFIX,adkwai.com
+DOMAIN-SUFFIX,admob-cn.com
 DOMAIN-SUFFIX,adukwai.com
 DOMAIN-SUFFIX,agconnect.link
 DOMAIN-SUFFIX,aiganggu.com
@@ -326,6 +328,7 @@ DOMAIN-SUFFIX,api-building.fun
 DOMAIN-SUFFIX,apifox.cn
 DOMAIN-SUFFIX,apifox.com
 DOMAIN-SUFFIX,apollo.auto
+DOMAIN-SUFFIX,app-measurement-cn.com
 DOMAIN-SUFFIX,appjiagu.com
 DOMAIN-SUFFIX,applogcdn.com
 DOMAIN-SUFFIX,aqara.cn
@@ -1012,6 +1015,7 @@ DOMAIN-SUFFIX,doubao-dev.com
 DOMAIN-SUFFIX,doubao.com
 DOMAIN-SUFFIX,doubaoapps.com
 DOMAIN-SUFFIX,doubaocdn.com
+DOMAIN-SUFFIX,doubleclick-cn.net
 DOMAIN-SUFFIX,doubo03.com
 DOMAIN-SUFFIX,doudou.com
 DOMAIN-SUFFIX,douyin.com
@@ -1261,6 +1265,15 @@ DOMAIN-SUFFIX,gogokid.com
 DOMAIN-SUFFIX,gogokid.com.cn
 DOMAIN-SUFFIX,gongyi.xin
 DOMAIN-SUFFIX,goofish.com
+DOMAIN-SUFFIX,google-analytics-cn.com
+DOMAIN-SUFFIX,googleads-cn.com
+DOMAIN-SUFFIX,googleadservices-cn.com
+DOMAIN-SUFFIX,googleoptimize-cn.com
+DOMAIN-SUFFIX,googlesyndication-cn.com
+DOMAIN-SUFFIX,googletagmanager-cn.com
+DOMAIN-SUFFIX,googletagservices-cn.com
+DOMAIN-SUFFIX,googletraveladservices-cn.com
+DOMAIN-SUFFIX,googlevads-cn.com
 DOMAIN-SUFFIX,goselling.com
 DOMAIN-SUFFIX,goto-game.com
 DOMAIN-SUFFIX,goto-game.mobi
@@ -2998,6 +3011,16 @@ DOMAIN,alimail-cn.aliyuncs.com
 DOMAIN,aliyun.com
 DOMAIN,auth.huaweicloud.com
 DOMAIN,auth.volcengine.com
+DOMAIN,bj1.api.bing.com
+DOMAIN,cdn-cn.apple-mapkit.com
+DOMAIN,cdn-cn1.apple-mapkit.com
+DOMAIN,cdn-cn2.apple-mapkit.com
+DOMAIN,cdn-cn3.apple-mapkit.com
+DOMAIN,cdn-cn4.apple-mapkit.com
+DOMAIN,cn.bing.com
+DOMAIN,cn.bing.net
+DOMAIN,cn.mm.bing.net
+DOMAIN,cn.windowssearch.com
 DOMAIN,console.huaweicloud.com
 DOMAIN,console.volcengine.com
 DOMAIN,corpmail.tom.com
@@ -3097,6 +3120,7 @@ DOMAIN,smtp.tsinghua.edu.cn
 DOMAIN,smtp.zju.edu.cn
 DOMAIN,stu.mail.ecust.edu.cn
 DOMAIN,stumail.ycit.edu.cn
+DOMAIN,support-cn.samsung.com
 DOMAIN,volcengine.com
 DOMAIN,webmail.dhu.edu.cn
 DOMAIN,webmail.shiep.edu.cn

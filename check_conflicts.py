@@ -95,6 +95,32 @@ def conflicts(rule, index):
     yield from (r for r in special if overlap(rule, r))
 
 
+def china_services(root=ROOT):
+    entries, exceptions = set(), set()
+    for line in (root / 'china-services.txt').read_text().splitlines():
+        parts = line.partition('#')[0].split()
+        if not parts:
+            continue
+        row, *parents = parts
+        parse(row, 'direct.txt', 0)
+        if row in entries or '.' not in row.lstrip('.') or len(parents) > 1:
+            raise ValueError(line)
+        entries.add(row)
+        if parents:
+            parent = parents[0]
+            parse(parent, 'proxy.txt', 0)
+            if (row.startswith('.') or not parent.startswith('.') or
+                    parent.count('.') < 2 or not row.endswith(parent)):
+                raise ValueError(line)
+            exceptions.add((row, parent[1:]))
+    return entries, exceptions
+
+
+def allowed(direct, proxy, exceptions):
+    return (direct.kind == 'DOMAIN' and proxy.kind == 'DOMAIN-SUFFIX'
+            and (direct.host, proxy.host) in exceptions)
+
+
 def check(root=ROOT):
     groups = []
     for file in FILES:
@@ -109,11 +135,20 @@ def check(root=ROOT):
                 expected = [r[:2] for r in surge if ' URL-REGEX,' not in r.source]
                 if [r[:2] for r in rules] != expected:
                     raise ValueError('Mihomo differs from Surge: ' + name)
+    entries, exceptions = china_services(root)
+    published = {r[:2] for r in groups[0]}
+    for row in entries:
+        if parse(row, 'direct.txt', 0)[:2] not in published:
+            raise ValueError('Missing China service: ' + row)
+    for _, parent in exceptions:
+        if not any(r[:2] == ('DOMAIN-SUFFIX', parent) for r in groups[-1]):
+            raise ValueError('Missing international suffix: ' + parent)
     errors = [f'{a.source} <-> {b.source}' for one, two in combinations(groups, 2)
-              for index in [index_rules(one)] for b in two for a in conflicts(b, index)]
+              for index in [index_rules(one)] for b in two for a in conflicts(b, index)
+              if not (one is groups[0] and two is groups[-1] and allowed(a, b, exceptions))]
     if errors:
         raise ValueError(f'{len(errors)} cross-group conflicts:\n' + '\n'.join(errors[:50]))
-    print('All ten group pairs clear. Mihomo matches Surge.')
+    print('All ten group pairs checked. No unexpected conflicts. Mihomo matches Surge.')
 
 
 if __name__ == '__main__':

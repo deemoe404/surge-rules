@@ -244,7 +244,6 @@
 .2ksports.com
 .2kweb.online
 .2lib.org
-.2mdn-cn.net
 .2mdn.net
 .2o7.net
 .2w.ru
@@ -778,7 +777,6 @@
 .adinst.com
 .admeld.com
 .admetrica.ru
-.admob-cn.com
 .admob.com
 .adobe-aemassets-value.com
 .adobe-audience-finder.com
@@ -1710,7 +1708,6 @@
 .app-analytics-services-att.com
 .app-analytics-services.com
 .app-dynamics.com
-.app-measurement-cn.com
 .app-measurement.com
 .app-pay.jp
 .app-store.wang
@@ -6425,7 +6422,6 @@
 .dotherex.com
 .dothq.org
 .dotmac.de
-.doubleclick-cn.net
 .doubleclick.com
 .doubleclick.ne.jp
 .doubleclick.net
@@ -9209,7 +9205,6 @@
 .googil.com
 .googl.com
 .google-access.net
-.google-analytics-cn.com
 .google-analytics.com
 .google-syndication.com
 .google.ad
@@ -9409,9 +9404,7 @@
 .googleacquisitionmigration.com
 .googleadapis.com
 .googleadapis.l.google.com
-.googleads-cn.com
 .googleads.com
-.googleadservices-cn.com
 .googleadservices.com
 .googleanalytics.com
 .googleapis.com
@@ -9435,7 +9428,6 @@
 .googlefinland.com
 .googlemail.com
 .googlemaps.com
-.googleoptimize-cn.com
 .googleoptimize.com
 .googlepagecreator.com
 .googlephotos.com
@@ -9445,15 +9437,10 @@
 .googlesource.com
 .googlestore.com
 .googlesverige.com
-.googlesyndication-cn.com
 .googlesyndication.com
-.googletagmanager-cn.com
 .googletagmanager.com
-.googletagservices-cn.com
 .googletagservices.com
-.googletraveladservices-cn.com
 .googletraveladservices.com
-.googlevads-cn.com
 .googleventures.com
 .googlezip.net
 .googlr.com
