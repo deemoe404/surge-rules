@@ -36,6 +36,18 @@ class ConflictTests(unittest.TestCase):
             rule = parse(row, 'proxy.txt', 1)
             self.assertCountEqual(conflicts(rule, index), [r for r in rules if overlap(rule, r)])
 
+    def test_china_services(self):
+        from check_conflicts import allowed, china_services
+        entries, exceptions = china_services()
+        self.assertTrue({'cn.bing.com', '.googleads-cn.com', 'support-cn.samsung.com'} <= entries)
+        for row, parent, expected in [('cn.bing.com', '.bing.com', True),
+                                      ('.cn.bing.com', '.bing.com', False),
+                                      ('www.bing.com', '.bing.com', False),
+                                      ('cn.bing.com', 'cn.bing.com', False),
+                                      ('.googleads-cn.com', '.googleads-cn.com', False)]:
+            self.assertEqual(allowed(parse(row, 'direct.txt', 1),
+                                     parse(parent, 'proxy.txt', 1), exceptions), expected)
+
     def test_unsupported(self):
         for row in ('URL-REGEX,.*', 'DOMAIN-WILDCARD,a*.example.org', 'AND,unknown'):
             with self.assertRaises(ValueError):
@@ -45,6 +57,7 @@ class ConflictTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             root = Path(folder)
             (root / 'mihomo').mkdir()
+            (root / 'china-services.txt').write_bytes((ROOT / 'china-services.txt').read_bytes())
             for file in FILES:
                 for name in (file, 'mihomo/' + Path(file).stem + '.list'):
                     (root / name).write_bytes((ROOT / name).read_bytes())

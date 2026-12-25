@@ -53,6 +53,7 @@
 .1ycdn.com
 .21cn.com
 .25pp.com
+.2mdn-cn.net
 .3.cn
 .300hu.com
 .321fenx.com
@@ -178,6 +179,7 @@
 .activitybyte.com
 .adbkwai.com
 .adkwai.com
+.admob-cn.com
 .adukwai.com
 .agconnect.link
 .aiganggu.com
@@ -326,6 +328,7 @@
 .apifox.cn
 .apifox.com
 .apollo.auto
+.app-measurement-cn.com
 .appjiagu.com
 .applogcdn.com
 .aqara.cn
@@ -1012,6 +1015,7 @@
 .doubao.com
 .doubaoapps.com
 .doubaocdn.com
+.doubleclick-cn.net
 .doubo03.com
 .doudou.com
 .douyin.com
@@ -1261,6 +1265,15 @@
 .gogokid.com.cn
 .gongyi.xin
 .goofish.com
+.google-analytics-cn.com
+.googleads-cn.com
+.googleadservices-cn.com
+.googleoptimize-cn.com
+.googlesyndication-cn.com
+.googletagmanager-cn.com
+.googletagservices-cn.com
+.googletraveladservices-cn.com
+.googlevads-cn.com
 .goselling.com
 .goto-game.com
 .goto-game.mobi
@@ -2998,6 +3011,16 @@ alimail-cn.aliyuncs.com
 aliyun.com
 auth.huaweicloud.com
 auth.volcengine.com
+bj1.api.bing.com
+cdn-cn.apple-mapkit.com
+cdn-cn1.apple-mapkit.com
+cdn-cn2.apple-mapkit.com
+cdn-cn3.apple-mapkit.com
+cdn-cn4.apple-mapkit.com
+cn.bing.com
+cn.bing.net
+cn.mm.bing.net
+cn.windowssearch.com
 console.huaweicloud.com
 console.volcengine.com
 corpmail.tom.com
@@ -3097,6 +3120,7 @@ smtp.tsinghua.edu.cn
 smtp.zju.edu.cn
 stu.mail.ecust.edu.cn
 stumail.ycit.edu.cn
+support-cn.samsung.com
 volcengine.com
 webmail.dhu.edu.cn
 webmail.shiep.edu.cn

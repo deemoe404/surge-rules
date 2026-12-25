@@ -2,7 +2,7 @@
 import re
 import sys
 from pathlib import Path
-from check_conflicts import ROOT, FILES, parse, read_rules, index_rules, conflicts
+from check_conflicts import allowed, china_services, ROOT, FILES, parse, read_rules, index_rules, conflicts
 
 
 def collect(data):
@@ -54,8 +54,13 @@ def main(data):
     if data.is_symlink():
         raise ValueError(data)
     index = index_rules(r for file in FILES[:-1] for r in read_rules(ROOT, file))
-    entries = {row for row in collect(data)
-               if not any(conflicts(parse(row, 'proxy.txt', 0), index))}
+    _, exceptions = china_services()
+    entries = set()
+    for row in collect(data):
+        candidate = parse(row, 'proxy.txt', 0)
+        if all(r.source.startswith('direct.txt:') and allowed(r, candidate, exceptions)
+               for r in conflicts(candidate, index)):
+            entries.add(row)
     def redundant(row):
         labels = row.lstrip('.').split('.')
         return any('.' + '.'.join(labels[i:]) in entries
