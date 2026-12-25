@@ -1,6 +1,6 @@
 # Surge Rules
 
-四份可以独立使用的 Surge 订阅。中国服务默认直连，Apple Intelligence 可单独选择出口，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，其他请求沿用自己的默认策略。
+五份可以独立使用的 Surge 订阅。中国服务默认直连，Apple Intelligence 可单独选择出口，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，已知海外域名走代理，其余请求按目标 IP 分流。
 
 <!-- counts -->中国服务 3108 条，大流量直连 187 条，大流量代理 24 条。
 
@@ -10,16 +10,17 @@
 | [apple-intelligence.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/apple-intelligence.list) | RULE-SET | Siri、云端推理、地区检测及令牌服务 | Apple Intelligence |
 | [high-traffic.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic.list) | RULE-SET | 下载、更新、云盘和少量路径特例 | High Traffic |
 | [high-traffic-proxy.list](https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic-proxy.list) | RULE-SET | 海外文件、镜像、软件包和影音传输 | High Traffic Proxy |
+| [proxy.txt](https://raw.githubusercontent.com/deemoe404/surge-rules/main/proxy.txt) | DOMAIN-SET | 已知海外服务 | United State |
 
 ## Windows · Clash Verge Rev
 
 1. 在「订阅」中新建本地配置（Local），把 [verge.yaml](mihomo/verge.yaml) 全文粘进去。只替换单引号里的 `https://example.invalid/REPLACE_WITH_SUBSCRIPTION_URL`，保留引号。请在本地副本填写，勿把真实订阅提交到 Git。
 2. 保存并选中这份配置，使用规则模式，开启系统代理。首次加载需要能直连机场订阅地址。订阅应提供 Mihomo 可读的节点，例如含 `proxies` 列表的 Clash YAML。机场自带规则和分组不会导入。
-3. 在代理页检查 `Default Proxy`，初始取订阅首个节点，可手动选美国等出口。若首项为流量提示或不可用，请切换到可用节点并刷新规则集。在运行配置中确认四份规则集均已加载。
+3. 在代理页检查 `Default Proxy`，初始取订阅首个节点，可手动选美国等出口。若首项为流量提示或不可用，请切换到可用节点并刷新规则集。在运行配置中确认五份规则集均已加载。
 
-节点和规则每 24 小时刷新，规则通过 Default Proxy 拉取。局域网常用私网 IP 和本地域名优先直连，随后依次匹配中国服务（DIRECT）、Apple Intelligence（默认跟随 Default Proxy）、大流量（High Traffic，默认直连）、海外传输（High Traffic Proxy，默认跟随 Default Proxy）。其余请求走 Default Proxy。两组大流量都能单独选节点。校园 VPN、Tailscale 等特殊路由请按设备自行前置。
+节点和规则每 24 小时刷新，规则通过 Default Proxy 拉取。局域网常用私网 IP 和本地域名优先直连，随后依次匹配中国服务（DIRECT）、Apple Intelligence（默认跟随 Default Proxy）、大流量（High Traffic，默认直连）、海外传输（High Traffic Proxy，默认跟随 Default Proxy）。海外列表走 Default Proxy，剩余目标 IP 属于 CN 时直连，其余走 Default Proxy。两组大流量都能单独选节点。校园 VPN、Tailscale 等特殊路由请按设备自行前置。
 
-`python3 mihomo.py` 从现有四份 Surge 文件生成 [Mihomo 规则集](mihomo/)，保留精确域名、后缀和通配符，跳过微软的三条 URL-REGEX 路径规则，相关请求继续匹配后续规则。GitHub Actions 会同步更新四份列表。
+`python3 mihomo.py` 从现有五份 Surge 文件生成 [Mihomo 规则集](mihomo/)，保留精确域名、后缀和通配符，跳过微软的三条 URL-REGEX 路径规则，相关请求继续匹配后续规则。GitHub Actions 会同步更新五份列表。
 
 如远端尚未发布或无法访问 GitHub，可运行 `python3 mihomo.py --standalone ~/Downloads/Verge.yaml` 生成内嵌版（输出文件须不存在），按同样步骤使用。内嵌版只自动更新节点，更新规则需重新生成。
 
@@ -43,6 +44,8 @@ DOMAIN-SET,https://raw.githubusercontent.com/deemoe404/surge-rules/main/direct.t
 RULE-SET,https://raw.githubusercontent.com/deemoe404/surge-rules/main/apple-intelligence.list,Apple Intelligence
 RULE-SET,https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic.list,High Traffic
 RULE-SET,https://raw.githubusercontent.com/deemoe404/surge-rules/main/high-traffic-proxy.list,High Traffic Proxy
+DOMAIN-SET,https://raw.githubusercontent.com/deemoe404/surge-rules/main/proxy.txt,United State
+GEOIP,CN,DIRECT
 FINAL,United State,dns-failed
 ```
 
@@ -52,11 +55,13 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 
 1. **专用网络**。如需校园 VPN、Tailscale 或本地管理域名，先保留自己的专用路由和例外，放在通用直连之前。这些设备配置不随订阅分发。
 2. **本机与局域网**。`.local`、`localhost` 和内置 LAN 集合直连。`no-resolve` 避免为了判断 LAN 地址额外解析域名。
-3. **中国服务**。命中 `direct.txt` 就直连，优先于大流量组。不会按整个 `.cn` 后缀或 GeoIP 兜底。
+3. **中国服务**。命中 `direct.txt` 就直连，优先于大流量组。不按整个 `.cn` 后缀直连。
 4. **Apple Intelligence**。独立匹配 mask-api.icloud.com。该域名也用于 iCloud 私密代理，gspe1-ssl.ls.apple.com 可能影响地图地区判断。切换出口不保证解除限流。
 5. **大流量服务**。在 Surge 的 Policy 页面切换 `High Traffic`。默认 DIRECT，下载困难时可选 United State。选择影响全组，按域名或路径匹配，不判断文件大小。共用域名上的小请求也会一起切换。
 6. **大流量代理**。默认 Mullvad，需手动切换备用出口。Mullvad 不可用时不会自动回退。
-7. **其余请求**。示例中未匹配或 DNS 解析失败的请求交给 United State。四个订阅都不会自行创建代理节点。
+7. **海外域名**。命中 `proxy.txt` 直接走 United State，避免为 GeoIP 触发本地解析。`proxy.py` 递归读取 V2Fly 的 `geolocation-!cn` 和本地 `overseas.txt`，跳过关键词、正则、单标签、.cn 与 @cn 条目。与前四组重叠的后缀整条舍弃，另补 Google 和 GitHub 常用精确主机。列表只覆盖部分海外服务。
+8. **国内 IP**。剩余请求按目标 IP 判断，CN 直连。这里不要加 `no-resolve`，否则未解析的域名可能跳过判断。IP 所在地受 DNS 和 CDN 调度影响，国内网站使用境外 IP 时仍可能走代理。
+9. **其余请求**。未匹配或 DNS 解析失败的请求交给 United State。
 
 ## 中国服务的收录边界
 
@@ -95,7 +100,7 @@ Surge 从上到下匹配，命中即停止。订阅只提供匹配条件，出�
 
 [GitHub Actions](https://github.com/deemoe404/surge-rules/actions/workflows/update.yml) 每天北京时间 04:23 计划构建，也可手动触发。输入文件变更会触发更新。检查关键域名、排除冲突和数量变化，超过 20% 时需人工复核。检查失败不会自动发布该次构建结果。客户端按自己的刷新周期拉取。
 
-手动更新请先推送分支，再通过 PR 合入 main。提交前运行 `python3 mihomo.py` 同步列表，再运行 `python3 check_conflicts.py`。必需检查 `subscription-conflicts` 对比四组订阅的六种组合，检查精确域名、后缀、现有前缀通配模式和微软路径规则涉及的主机。新增未支持的匹配语法会阻止发布。Mihomo 必须与 Surge 对应（省略三条 URL-REGEX）。定时任务在生成后再次检查，只有通过的提交才能更新 main。
+手动更新请先推送分支，再通过 PR 合入 main。修改上游数据或前四组后先运行 `python3 proxy.py /path/to/domain-list-community/data`。提交前运行 `python3 mihomo.py` 同步列表，再运行 `python3 check_conflicts.py`。必需检查 `subscription-conflicts` 对比五组订阅的十种组合，检查精确域名、后缀、现有前缀通配模式和微软路径规则涉及的主机。新增未支持的匹配语法会阻止发布。Mihomo 必须与 Surge 对应（省略三条 URL-REGEX）。定时任务在生成后再次检查，只有通过的提交才能更新 main。
 
 修改输入后可在仓库根目录复现。不要手动编辑生成文件或下方自动明细。
 
@@ -114,7 +119,7 @@ git diff --stat
 
 ## 完整规则清单
 
-以下逐条列出四份订阅的匹配条件，实际生效顺序取决于本地配置。
+海外域名详见 [proxy.txt](proxy.txt)。以下逐条列出其余四份订阅的匹配条件，实际生效顺序取决于本地配置。
 
 <!-- generated-rules -->
 

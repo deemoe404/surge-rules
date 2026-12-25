@@ -57,6 +57,13 @@ rule-providers:
     url: https://raw.githubusercontent.com/deemoe404/surge-rules/main/mihomo/high-traffic-proxy.list
     interval: 86400
     proxy: Default Proxy
+  overseas:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/deemoe404/surge-rules/main/mihomo/proxy.list
+    interval: 86400
+    proxy: Default Proxy
 
 rules:
   - DOMAIN,localhost,DIRECT
@@ -73,4 +80,6 @@ rules:
   - RULE-SET,apple-intelligence,Apple Intelligence
   - RULE-SET,downloads,High Traffic
   - RULE-SET,transfers,High Traffic Proxy
+  - RULE-SET,overseas,Default Proxy
+  - GEOIP,CN,DIRECT
   - MATCH,Default Proxy

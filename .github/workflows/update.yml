@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [check_conflicts.py, test_conflicts.py, mihomo.py, mihomo/verge.yaml, apple-intelligence.list, high-traffic-proxy.list, companies.txt, extra.txt, overseas.txt, generate.py, high.py, high-extra.txt, high-exclude.txt, .github/workflows/update.yml]
+    paths: [check_conflicts.py, test_conflicts.py, mihomo.py, mihomo/verge.yaml, apple-intelligence.list, high-traffic-proxy.list, companies.txt, extra.txt, overseas.txt, generate.py, proxy.py, high.py, high-extra.txt, high-exclude.txt, .github/workflows/update.yml]
 permissions:
   contents: write
   statuses: write
@@ -35,6 +35,13 @@ jobs:
           curl -fsSL --retry 3 --max-time 45 https://ruleset.skk.moe/List/non_ip/microsoft_cdn.conf -o "$RUNNER_TEMP/microsoft_cdn"
           curl -fsSL --retry 3 --max-time 45 https://ruleset.skk.moe/List/domainset/game-download.conf -o "$RUNNER_TEMP/game-download"
           python3 high.py "$RUNNER_TEMP/dlc/data" "$RUNNER_TEMP"
+          python3 proxy.py "$RUNNER_TEMP/dlc/data"
+          previous=$(git show HEAD:proxy.txt | wc -l)
+          current=$(wc -l < proxy.txt)
+          if (( current * 10 < previous * 8 || current * 10 > previous * 12 )); then
+            echo "Unexpected proxy count change: $previous -> $current"
+            exit 1
+          fi
           python3 mihomo.py
       - name: Validate generated subscriptions
         run: |
@@ -46,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- direct.txt high-traffic.list README.md mihomo/*.list
+          git add -- direct.txt proxy.txt high-traffic.list README.md mihomo/*.list
           git diff --cached --quiet && exit 0
           git commit -m "Refresh domains from $(git -C "$RUNNER_TEMP/dlc" rev-parse --short HEAD)"
           # GITHUB_TOKEN pushes do not start a second workflow. Report the

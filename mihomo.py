@@ -12,7 +12,7 @@ def convert(source):
     for row in (ROOT / source).read_text(encoding='utf-8').splitlines():
         if not row or row.startswith('#'):
             lines.append(row)
-        elif source == 'direct.txt':
+        elif source in ('direct.txt', 'proxy.txt'):
             if row.startswith('.'):
                 lines.append('DOMAIN-SUFFIX,' + row[1:])
             else:
@@ -37,7 +37,7 @@ def main():
     providers, rules = providers.split('\nrules:\n')
     for name, source in [('cn-services', 'direct.txt'), ('apple-intelligence', 'apple-intelligence.list'),
                          ('downloads', 'high-traffic.list'),
-                         ('transfers', 'high-traffic-proxy.list')]:
+                         ('transfers', 'high-traffic-proxy.list'), ('overseas', 'proxy.txt')]:
         lines = convert(source)
         target = OUT / Path(source).with_suffix('.list')
         if f'/{target.name}\n' not in providers:

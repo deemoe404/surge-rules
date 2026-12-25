@@ -25,6 +25,17 @@ class ConflictTests(unittest.TestCase):
         self.assertTrue(overlap(wild('*-my.example.org'), wild('*-a-my.example.org')))
         self.assertFalse(overlap(wild('*-my.example.org'), wild('*-docs.example.org')))
 
+    def test_proxy_index(self):
+        from check_conflicts import index_rules, conflicts
+        rules = [parse('.example.com', FILES[0], 1),
+                 parse('DOMAIN,api.other.com', FILES[1], 1),
+                 parse('DOMAIN-WILDCARD,*-my.sharepoint.com', FILES[2], 1)]
+        index = index_rules(rules)
+        for row in ['.example.com', 'foo.example.com', '.other.com', 'other.com',
+                    '.sharepoint.com', 'x-my.sharepoint.com', '.notexample.com']:
+            rule = parse(row, 'proxy.txt', 1)
+            self.assertCountEqual(conflicts(rule, index), [r for r in rules if overlap(rule, r)])
+
     def test_unsupported(self):
         for row in ('URL-REGEX,.*', 'DOMAIN-WILDCARD,a*.example.org', 'AND,unknown'):
             with self.assertRaises(ValueError):
