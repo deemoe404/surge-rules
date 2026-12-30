@@ -2,7 +2,7 @@
 
 五份可以独立使用的 Surge 订阅。中国服务默认直连，Apple Intelligence 可单独选择出口，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，已知海外域名走代理，其余请求按目标 IP 分流。
 
-<!-- counts -->中国服务 3132 条，大流量直连 187 条，大流量代理 24 条。
+<!-- counts -->中国服务 3138 条，大流量直连 187 条，大流量代理 24 条。
 
 | 订阅原文 | Surge 类型 | 匹配范围 | 示例策略 |
 | --- | --- | --- | --- |
@@ -126,7 +126,7 @@ git diff --stat
 <!-- generated-rules -->
 
 <details>
-<summary>中国服务 · DOMAIN-SET（3132 条）</summary>
+<summary>中国服务 · DOMAIN-SET（3138 条）</summary>
 
 ```text
 .00cdn.com
@@ -314,6 +314,7 @@ git diff --stat
 .agconnect.link
 .aiganggu.com
 .aihst8.com
+.aipage.cn
 .aipage.com
 .airchina.ae
 .airchina.at
@@ -490,6 +491,7 @@ git diff --stat
 .baiducontent.com
 .baidupcs.com
 .baidustatic.com
+.baiduyijian.com
 .baiduyuncdn.cn
 .baiduyuncdn.com
 .baiduyuncdn.net
@@ -515,6 +517,7 @@ git diff --stat
 .bce-cdn.com
 .bce-cdn.net
 .bcebos.com
+.bcehost.com
 .bcelive.com
 .bcfmglobal.com
 .bcvbw.com
@@ -742,6 +745,7 @@ git diff --stat
 .cainiaoyizhan.com
 .caiyu.com
 .capcut.cn
+.capcutstatic.com
 .cas.ac.cn
 .cas.cn
 .casarte.com
@@ -1035,6 +1039,7 @@ git diff --stat
 .cup62.cn
 .cxzx10086.cn
 .cy.com
+.cysuo.com
 .cytxl.com.cn
 .dahuasecurity.com
 .dahuatech.com
@@ -1143,6 +1148,7 @@ git diff --stat
 .doubanio.com
 .doubao-dev.com
 .doubao.com
+.doubao.link
 .doubaoapps.com
 .doubaocdn.com
 .doubleclick-cn.net

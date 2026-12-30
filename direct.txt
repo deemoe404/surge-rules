@@ -184,6 +184,7 @@
 .agconnect.link
 .aiganggu.com
 .aihst8.com
+.aipage.cn
 .aipage.com
 .airchina.ae
 .airchina.at
@@ -360,6 +361,7 @@
 .baiducontent.com
 .baidupcs.com
 .baidustatic.com
+.baiduyijian.com
 .baiduyuncdn.cn
 .baiduyuncdn.com
 .baiduyuncdn.net
@@ -385,6 +387,7 @@
 .bce-cdn.com
 .bce-cdn.net
 .bcebos.com
+.bcehost.com
 .bcelive.com
 .bcfmglobal.com
 .bcvbw.com
@@ -612,6 +615,7 @@
 .cainiaoyizhan.com
 .caiyu.com
 .capcut.cn
+.capcutstatic.com
 .cas.ac.cn
 .cas.cn
 .casarte.com
@@ -905,6 +909,7 @@
 .cup62.cn
 .cxzx10086.cn
 .cy.com
+.cysuo.com
 .cytxl.com.cn
 .dahuasecurity.com
 .dahuatech.com
@@ -1013,6 +1018,7 @@
 .doubanio.com
 .doubao-dev.com
 .doubao.com
+.doubao.link
 .doubaoapps.com
 .doubaocdn.com
 .doubleclick-cn.net
