@@ -2,7 +2,7 @@
 
 五份可以独立使用的 Surge 订阅。中国服务默认直连，Apple Intelligence 可单独选择出口，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，已知海外域名走代理，其余请求按目标 IP 分流。
 
-<!-- counts -->中国服务 3138 条，大流量直连 187 条，大流量代理 24 条。
+<!-- counts -->中国服务 3140 条，大流量直连 187 条，大流量代理 24 条。
 
 | 订阅原文 | Surge 类型 | 匹配范围 | 示例策略 |
 | --- | --- | --- | --- |
@@ -126,7 +126,7 @@ git diff --stat
 <!-- generated-rules -->
 
 <details>
-<summary>中国服务 · DOMAIN-SET（3138 条）</summary>
+<summary>中国服务 · DOMAIN-SET（3140 条）</summary>
 
 ```text
 .00cdn.com
@@ -1227,6 +1227,7 @@ git diff --stat
 .edgesrv.com
 .eduu.com
 .eduuu.com
+.effirst.com
 .ehaier.com
 .ele.me
 .ele.to
@@ -2269,6 +2270,7 @@ git diff --stat
 .originalimg.com
 .originalstatic.com
 .originalvod.com
+.oschina.cn
 .oschina.net
 .oshwhub.com
 .ottcn.com

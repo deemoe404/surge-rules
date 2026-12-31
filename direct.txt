@@ -1097,6 +1097,7 @@
 .edgesrv.com
 .eduu.com
 .eduuu.com
+.effirst.com
 .ehaier.com
 .ele.me
 .ele.to
@@ -2139,6 +2140,7 @@
 .originalimg.com
 .originalstatic.com
 .originalvod.com
+.oschina.cn
 .oschina.net
 .oshwhub.com
 .ottcn.com
