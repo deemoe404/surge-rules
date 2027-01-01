@@ -182,6 +182,8 @@ DOMAIN-SUFFIX,adkwai.com
 DOMAIN-SUFFIX,admob-cn.com
 DOMAIN-SUFFIX,adukwai.com
 DOMAIN-SUFFIX,agconnect.link
+DOMAIN-SUFFIX,aidaxue.com
+DOMAIN-SUFFIX,aifuwus.com
 DOMAIN-SUFFIX,aiganggu.com
 DOMAIN-SUFFIX,aihst8.com
 DOMAIN-SUFFIX,aipage.cn
@@ -984,6 +986,7 @@ DOMAIN-SUFFIX,didi.cn
 DOMAIN-SUFFIX,didialift.com
 DOMAIN-SUFFIX,didichuxing.com
 DOMAIN-SUFFIX,didiglobal.com
+DOMAIN-SUFFIX,didipayment.com.cn
 DOMAIN-SUFFIX,didistatic.com
 DOMAIN-SUFFIX,diditaxi.com.cn
 DOMAIN-SUFFIX,dingding.xin
@@ -1376,6 +1379,7 @@ DOMAIN-SUFFIX,honorfile.com
 DOMAIN-SUFFIX,hoopchina.com.cn
 DOMAIN-SUFFIX,hqchip.com
 DOMAIN-SUFFIX,hqpcb.com
+DOMAIN-SUFFIX,hstong.com
 DOMAIN-SUFFIX,hualingdq.com.cn
 DOMAIN-SUFFIX,huasheng.cn
 DOMAIN-SUFFIX,huawei.cn
@@ -1496,8 +1500,13 @@ DOMAIN-SUFFIX,iesdouyin.com
 DOMAIN-SUFFIX,iesdouyin.net
 DOMAIN-SUFFIX,ieshuodong.cn
 DOMAIN-SUFFIX,ieshuodong.net
+DOMAIN-SUFFIX,iflydocs.com
+DOMAIN-SUFFIX,iflyhealth.com
 DOMAIN-SUFFIX,iflyink.com
+DOMAIN-SUFFIX,iflynote.com
+DOMAIN-SUFFIX,iflypix.com
 DOMAIN-SUFFIX,iflyrec.com
+DOMAIN-SUFFIX,iflyresearch.com
 DOMAIN-SUFFIX,iflysec.com
 DOMAIN-SUFFIX,iflytek.com
 DOMAIN-SUFFIX,ihaohaoxuexi.com
@@ -2014,12 +2023,14 @@ DOMAIN-SUFFIX,minsio.cn
 DOMAIN-SUFFIX,mioffice.cn
 DOMAIN-SUFFIX,miot-spec.org
 DOMAIN-SUFFIX,mipay.com
+DOMAIN-SUFFIX,mipay.net
 DOMAIN-SUFFIX,mipcdn.com
 DOMAIN-SUFFIX,missevan.com
 DOMAIN-SUFFIX,missjia.net
 DOMAIN-SUFFIX,mitvos.com
 DOMAIN-SUFFIX,miui.com
 DOMAIN-SUFFIX,miwifi.com
+DOMAIN-SUFFIX,mixiaojin.com
 DOMAIN-SUFFIX,miyoushe.com
 DOMAIN-SUFFIX,mlzt.com.cn
 DOMAIN-SUFFIX,mmarket.com
@@ -2045,6 +2056,7 @@ DOMAIN-SUFFIX,msstatic.com
 DOMAIN-SUFFIX,mszdld.cn
 DOMAIN-SUFFIX,mszdld.com
 DOMAIN-SUFFIX,mszdld.net
+DOMAIN-SUFFIX,mt.cn
 DOMAIN-SUFFIX,mting.info
 DOMAIN-SUFFIX,mtyun.com
 DOMAIN-SUFFIX,muchong.com
@@ -2102,6 +2114,7 @@ DOMAIN-SUFFIX,nvsgames.cn
 DOMAIN-SUFFIX,nzwgs.com
 DOMAIN-SUFFIX,obriccloud.com
 DOMAIN-SUFFIX,obricclouddw.com
+DOMAIN-SUFFIX,occpay.com
 DOMAIN-SUFFIX,oceancloudapi.com
 DOMAIN-SUFFIX,oceanengine.com
 DOMAIN-SUFFIX,ocwms.com
@@ -2121,6 +2134,7 @@ DOMAIN-SUFFIX,open-douyin.com
 DOMAIN-SUFFIX,open-uc.cn
 DOMAIN-SUFFIX,openbcs.com
 DOMAIN-SUFFIX,openmidas.com
+DOMAIN-SUFFIX,openstorage.cn
 DOMAIN-SUFFIX,openve.cn
 DOMAIN-SUFFIX,oppo.cn
 DOMAIN-SUFFIX,oppo.com
@@ -2236,6 +2250,7 @@ DOMAIN-SUFFIX,qhres.com
 DOMAIN-SUFFIX,qhres2.com
 DOMAIN-SUFFIX,qhstatic.com
 DOMAIN-SUFFIX,qhupdate.com
+DOMAIN-SUFFIX,qiandai.com
 DOMAIN-SUFFIX,qianwen.com
 DOMAIN-SUFFIX,qianwenai.com
 DOMAIN-SUFFIX,qianxun.com
@@ -2265,6 +2280,7 @@ DOMAIN-SUFFIX,qiyukf.net
 DOMAIN-SUFFIX,qiyukf.net.cn
 DOMAIN-SUFFIX,qlivecdn.com
 DOMAIN-SUFFIX,qlogo.cn
+DOMAIN-SUFFIX,qmail.com
 DOMAIN-SUFFIX,qpic.cn
 DOMAIN-SUFFIX,qpmcn.com
 DOMAIN-SUFFIX,qq.cn.com
@@ -2310,6 +2326,7 @@ DOMAIN-SUFFIX,rongshuxia.com
 DOMAIN-SUFFIX,roomeet.cn
 DOMAIN-SUFFIX,rsproxy.cn
 DOMAIN-SUFFIX,rtx.com.cn
+DOMAIN-SUFFIX,rtxapp.com
 DOMAIN-SUFFIX,saasops.tech
 DOMAIN-SUFFIX,saee.org.cn
 DOMAIN-SUFFIX,samasty.com
@@ -2496,9 +2513,12 @@ DOMAIN-SUFFIX,tencent.net.cn
 DOMAIN-SUFFIX,tencentads.com
 DOMAIN-SUFFIX,tencentcloud.com
 DOMAIN-SUFFIX,tencentgames.com
+DOMAIN-SUFFIX,tencentmeeting.cn
+DOMAIN-SUFFIX,tencentmeeting.com
 DOMAIN-SUFFIX,tencentmiying.com
 DOMAIN-SUFFIX,tencentmusic.com
 DOMAIN-SUFFIX,tencentstart.com
+DOMAIN-SUFFIX,tencentsuite.com
 DOMAIN-SUFFIX,tengmed.com
 DOMAIN-SUFFIX,tenpay.com
 DOMAIN-SUFFIX,tenpayglobal.com
@@ -2743,10 +2763,14 @@ DOMAIN-SUFFIX,wxcloudrun.com
 DOMAIN-SUFFIX,wxgateway.com
 DOMAIN-SUFFIX,wxlivecdn.com
 DOMAIN-SUFFIX,wxmpurl.cn
+DOMAIN-SUFFIX,wxworklive.com
 DOMAIN-SUFFIX,wztsy.cn
 DOMAIN-SUFFIX,wztsy.com
 DOMAIN-SUFFIX,xdrtc.com
 DOMAIN-SUFFIX,xesimg.com
+DOMAIN-SUFFIX,xf-yun.com
+DOMAIN-SUFFIX,xfinfr.com
+DOMAIN-SUFFIX,xfyousheng.com
 DOMAIN-SUFFIX,xfyun.cn
 DOMAIN-SUFFIX,xgo-img.com.cn
 DOMAIN-SUFFIX,xhaiwai.com
@@ -2772,6 +2796,7 @@ DOMAIN-SUFFIX,xiaomaigui.com
 DOMAIN-SUFFIX,xiaomi.cn
 DOMAIN-SUFFIX,xiaomi.com
 DOMAIN-SUFFIX,xiaomi.net
+DOMAIN-SUFFIX,xiaomiauto.com
 DOMAIN-SUFFIX,xiaomicp.com
 DOMAIN-SUFFIX,xiaomidns.cn
 DOMAIN-SUFFIX,xiaomidns.com
@@ -2831,6 +2856,7 @@ DOMAIN-SUFFIX,xueche.com
 DOMAIN-SUFFIX,xueersi.com
 DOMAIN-SUFFIX,xueqiu.com
 DOMAIN-SUFFIX,xunfei.cn
+DOMAIN-SUFFIX,xunfeihealthcare.com
 DOMAIN-SUFFIX,xunfeixxj.com
 DOMAIN-SUFFIX,xunlei.com
 DOMAIN-SUFFIX,xxsy.net

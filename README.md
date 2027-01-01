@@ -2,7 +2,7 @@
 
 五份可以独立使用的 Surge 订阅。中国服务默认直连，Apple Intelligence 可单独选择出口，大流量服务用 `High Traffic` 手动切换，大流量代理走 `High Traffic Proxy`，已知海外域名走代理，其余请求按目标 IP 分流。
 
-<!-- counts -->中国服务 3140 条，大流量直连 187 条，大流量代理 24 条。
+<!-- counts -->中国服务 3166 条，大流量直连 187 条，大流量代理 24 条。
 
 | 订阅原文 | Surge 类型 | 匹配范围 | 示例策略 |
 | --- | --- | --- | --- |
@@ -126,7 +126,7 @@ git diff --stat
 <!-- generated-rules -->
 
 <details>
-<summary>中国服务 · DOMAIN-SET（3140 条）</summary>
+<summary>中国服务 · DOMAIN-SET（3166 条）</summary>
 
 ```text
 .00cdn.com
@@ -312,6 +312,8 @@ git diff --stat
 .admob-cn.com
 .adukwai.com
 .agconnect.link
+.aidaxue.com
+.aifuwus.com
 .aiganggu.com
 .aihst8.com
 .aipage.cn
@@ -1114,6 +1116,7 @@ git diff --stat
 .didialift.com
 .didichuxing.com
 .didiglobal.com
+.didipayment.com.cn
 .didistatic.com
 .diditaxi.com.cn
 .dingding.xin
@@ -1506,6 +1509,7 @@ git diff --stat
 .hoopchina.com.cn
 .hqchip.com
 .hqpcb.com
+.hstong.com
 .hualingdq.com.cn
 .huasheng.cn
 .huawei.cn
@@ -1626,8 +1630,13 @@ git diff --stat
 .iesdouyin.net
 .ieshuodong.cn
 .ieshuodong.net
+.iflydocs.com
+.iflyhealth.com
 .iflyink.com
+.iflynote.com
+.iflypix.com
 .iflyrec.com
+.iflyresearch.com
 .iflysec.com
 .iflytek.com
 .ihaohaoxuexi.com
@@ -2144,12 +2153,14 @@ git diff --stat
 .mioffice.cn
 .miot-spec.org
 .mipay.com
+.mipay.net
 .mipcdn.com
 .missevan.com
 .missjia.net
 .mitvos.com
 .miui.com
 .miwifi.com
+.mixiaojin.com
 .miyoushe.com
 .mlzt.com.cn
 .mmarket.com
@@ -2175,6 +2186,7 @@ git diff --stat
 .mszdld.cn
 .mszdld.com
 .mszdld.net
+.mt.cn
 .mting.info
 .mtyun.com
 .muchong.com
@@ -2232,6 +2244,7 @@ git diff --stat
 .nzwgs.com
 .obriccloud.com
 .obricclouddw.com
+.occpay.com
 .oceancloudapi.com
 .oceanengine.com
 .ocwms.com
@@ -2251,6 +2264,7 @@ git diff --stat
 .open-uc.cn
 .openbcs.com
 .openmidas.com
+.openstorage.cn
 .openve.cn
 .oppo.cn
 .oppo.com
@@ -2366,6 +2380,7 @@ git diff --stat
 .qhres2.com
 .qhstatic.com
 .qhupdate.com
+.qiandai.com
 .qianwen.com
 .qianwenai.com
 .qianxun.com
@@ -2395,6 +2410,7 @@ git diff --stat
 .qiyukf.net.cn
 .qlivecdn.com
 .qlogo.cn
+.qmail.com
 .qpic.cn
 .qpmcn.com
 .qq.cn.com
@@ -2440,6 +2456,7 @@ git diff --stat
 .roomeet.cn
 .rsproxy.cn
 .rtx.com.cn
+.rtxapp.com
 .saasops.tech
 .saee.org.cn
 .samasty.com
@@ -2626,9 +2643,12 @@ git diff --stat
 .tencentads.com
 .tencentcloud.com
 .tencentgames.com
+.tencentmeeting.cn
+.tencentmeeting.com
 .tencentmiying.com
 .tencentmusic.com
 .tencentstart.com
+.tencentsuite.com
 .tengmed.com
 .tenpay.com
 .tenpayglobal.com
@@ -2873,10 +2893,14 @@ git diff --stat
 .wxgateway.com
 .wxlivecdn.com
 .wxmpurl.cn
+.wxworklive.com
 .wztsy.cn
 .wztsy.com
 .xdrtc.com
 .xesimg.com
+.xf-yun.com
+.xfinfr.com
+.xfyousheng.com
 .xfyun.cn
 .xgo-img.com.cn
 .xhaiwai.com
@@ -2902,6 +2926,7 @@ git diff --stat
 .xiaomi.cn
 .xiaomi.com
 .xiaomi.net
+.xiaomiauto.com
 .xiaomicp.com
 .xiaomidns.cn
 .xiaomidns.com
@@ -2961,6 +2986,7 @@ git diff --stat
 .xueersi.com
 .xueqiu.com
 .xunfei.cn
+.xunfeihealthcare.com
 .xunfeixxj.com
 .xunlei.com
 .xxsy.net
